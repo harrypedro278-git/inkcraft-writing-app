@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b36">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta name="description" content="Build your creative-writing skills with bite-sized lessons, writing challenges, and a thoughtful writing coach.">
+<title>InkCraft — Find your writing voice</title>
+<style>
+:root{--ink:#17312e;--muted:#64736e;--paper:#f5f2e9;--card:#fffefa;--line:#e4e5dc;--green:#1d6254;--green2:#dcece4;--orange:#d66a42;--orange2:#f9e7dc;--gold:#e6b84f;--shadow:0 12px 32px rgba(24,48,43,.08);--radius:20px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,"Trebuchet MS",sans-serif;line-height:1.55}
+button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid #e6b84f;outline-offset:3px}
+.app{max-width:1120px;margin:auto;padding:24px 22px 108px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.brandmark{width:48px;height:48px;border-radius:16px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 7px 18px #1d625433}.brand h1{font-size:23px;letter-spacing:-.7px;margin:0}.brand p{font-size:12px;color:var(--muted);margin:0}.top-actions{display:flex;align-items:center;gap:10px}.select-wrap{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}.select-wrap select{max-width:220px}
+select,input,textarea{border:1px solid var(--line);background:#fffefa;color:var(--ink);border-radius:12px;padding:11px 13px;min-height:44px}textarea{resize:vertical;min-height:160px;line-height:1.65}.hero{background:linear-gradient(120deg,#173b35 0%,#245d50 72%,#397565 100%);color:#fff;border-radius:28px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero:after{content:"✍";position:absolute;right:40px;top:-42px;font-size:190px;opacity:.09;transform:rotate(-15deg)}.eyebrow{text-transform:uppercase;letter-spacing:1.8px;font-size:11px;font-weight:800;color:#c4dfd2}.hero h2{font-family:Georgia,serif;font-weight:500;font-size:clamp(30px,5vw,48px);line-height:1.08;max-width:650px;margin:10px 0}.hero p{color:#e0eee8;max-width:560px;margin:12px 0 22px}.btn{border:0;border-radius:12px;padding:12px 17px;min-height:46px;font-weight:750;background:var(--green);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .16s,filter .16s}.btn:hover{transform:translateY(-1px);filter:brightness(1.06)}.btn.primary{background:var(--orange);color:#fff}.btn.light{background:#fff;color:var(--green)}.btn.soft{background:var(--green2);color:var(--green)}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.danger{background:#f8e3df;color:#9a392a}.btn.small{min-height:38px;padding:8px 12px;font-size:13px}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 28px}.stat,.panel,.lesson-card,.story-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.stat{padding:17px 18px}.stat .num{font-size:25px;font-weight:850;letter-spacing:-1px}.stat .label{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin:28px 0 14px}.section-head h2{font-family:Georgia,serif;font-weight:500;font-size:27px;margin:0}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.progress-track{height:9px;background:#e8e9e1;border-radius:20px;overflow:hidden;margin-top:10px}.progress-track span{height:100%;display:block;background:var(--orange);border-radius:20px;transition:width .3s}.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.lesson-card{padding:19px;display:flex;flex-direction:column;gap:10px}.lesson-top{display:flex;align-items:center;justify-content:space-between}.lesson-no{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:1px}.lesson-status{font-size:11px;color:var(--green);background:var(--green2);border-radius:99px;padding:4px 9px;font-weight:800}.lesson-card h3{font-size:19px;margin:0;letter-spacing:-.3px}.lesson-card p{color:var(--muted);font-size:13px;margin:0;flex:1}.lesson-card .btn{width:100%;margin-top:4px}.panel{padding:22px;margin:16px 0}.panel h3{margin:0 0 7px;font-size:19px}.muted{color:var(--muted)}.small{font-size:12px}.view{display:none}.view.active{display:block;animation:fade .22s ease}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.lesson-example{padding:15px;border-radius:14px;margin:12px 0}.bad{background:#fbefeb;border-left:4px solid #d7795c}.good{background:#eaf3ed;border-left:4px solid #4d9276}.example-label{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:850;margin-bottom:4px}.quiz-options{display:grid;gap:9px;margin-top:12px}.quiz-option{background:#fff;border:1px solid var(--line);color:var(--ink);padding:13px 15px;border-radius:13px;text-align:left;min-height:48px}.quiz-option:hover{border-color:var(--green)}.quiz-option.correct{background:#e6f4eb;border-color:#4d9276}.quiz-option.wrong{background:#fbefeb;border-color:#d7795c}.feedback{margin-top:12px;font-weight:700;font-size:14px;min-height:24px}.writing-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:10px 0}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{border:1px solid #d7e3dc;background:#f0f6f1;color:var(--green);border-radius:99px;padding:8px 12px;font-size:12px;font-weight:700}.editor-meta{display:flex;gap:15px;color:var(--muted);font-size:12px}.coach-score{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.score{background:#f4f5ef;padding:13px;border-radius:13px}.score strong{display:block;font-size:22px}.score span{font-size:11px;color:var(--muted)}.feedback-list{padding-left:20px}.feedback-list li{margin:8px 0}.story-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.story-card{padding:17px}.story-card h3{margin:0 0 6px;font-size:17px}.story-card p{color:var(--muted);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}.story-actions{display:flex;gap:8px;flex-wrap:wrap}.empty{text-align:center;padding:34px 18px;color:var(--muted)}.empty .symbol{font-size:36px}.bottom-nav{position:fixed;z-index:20;bottom:0;left:0;right:0;background:#fffefaee;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));display:flex;justify-content:center;gap:8px}.nav-btn{border:0;background:transparent;color:var(--muted);border-radius:12px;min-width:78px;padding:8px 12px;font-size:11px;font-weight:800}.nav-btn span{display:block;font-size:20px;margin-bottom:1px}.nav-btn.active{background:var(--green2);color:var(--green)}.toast{position:fixed;z-index:50;left:50%;bottom:92px;transform:translateX(-50%);background:#17312e;color:#fff;padding:11px 17px;border-radius:99px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .2s}.toast.show{opacity:1}.timer{font-variant-numeric:tabular-nums;font-size:25px;font-weight:850}.footer-note{text-align:center;color:var(--muted);font-size:11px;margin:30px 0 0}
+@media(max-width:700px){.app{padding:16px 14px 100px}.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%;justify-content:space-between}.select-wrap{flex:1}.select-wrap select{flex:1;max-width:none}.hero{padding:24px 20px}.hero:after{right:5px;font-size:130px}.stats{gap:8px}.stat{padding:13px}.stat .num{font-size:21px}.lesson-grid,.story-list{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.coach-score{grid-template-columns:repeat(3,1fr)}.nav-btn{min-width:0;flex:1;padding:7px 4px}.nav-btn span{font-size:19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Stage 2 UX refinement */
+:root{
+  --focus:#a85a2d;
+  --surface-soft:#f0eee5;
+  --content-width:1080px;
+  --tap:44px;
+}
+html{scroll-padding-top:18px;scroll-padding-bottom:100px}
+body{min-width:320px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.app{max-width:var(--content-width);padding-top:18px}
+.skip-link{
+  position:fixed;top:10px;left:10px;z-index:1000;
+  transform:translateY(-160%);background:#fff;color:#17312e;
+  border:2px solid var(--focus);border-radius:10px;padding:10px 14px;
+  font-weight:800;text-decoration:none;box-shadow:var(--shadow)
+}
+.skip-link:focus{transform:translateY(0)}
+.sr-only{
+  position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0
+}
+.topbar{
+  position:sticky;top:0;z-index:15;padding:10px 0 14px;
+  background:linear-gradient(180deg,var(--paper) 78%,rgba(245,242,233,0));
+  backdrop-filter:blur(8px)
+}
+.brandmark{flex:0 0 48px}
+.brand h1{font-size:clamp(21px,2.5vw,25px)}
+.hero{isolation:isolate}
+.hero:after{pointer-events:none}
+.hero h2{letter-spacing:-1.2px}
+.hero p{font-size:clamp(14px,1.6vw,16px);line-height:1.7}
+.stats{align-items:stretch}
+.stat{min-width:0;transition:transform .18s ease,border-color .18s ease}
+.stat:hover{transform:translateY(-2px);border-color:#cbd9d0}
+.section-head{scroll-margin-top:90px}
+.section-head h2{letter-spacing:-.45px}
+.lesson-card,.story-card,.panel{min-width:0}
+.lesson-card{transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.lesson-card:hover{transform:translateY(-3px);border-color:#cbd9d0;box-shadow:0 16px 34px rgba(24,48,43,.11)}
+.lesson-card p,.story-card p{line-height:1.65}
+.btn,.chip,.quiz-option,.nav-btn,select,input,textarea{touch-action:manipulation}
+.btn,.chip,.quiz-option{min-height:var(--tap)}
+.btn:focus-visible,.chip:focus-visible,.quiz-option:focus-visible,
+.nav-btn:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn:active,.chip:active,.quiz-option:active{transform:scale(.985)}
+input,select,textarea{max-width:100%;width:100%}
+.select-wrap select{width:auto}
+textarea{font-size:16px}
+.editor-meta{flex-wrap:wrap}
+.quiz-option{line-height:1.5}
+.lesson-example{line-height:1.7}
+.feedback{line-height:1.55}
+.coach-score .score{min-width:0}
+.story-card{display:flex;flex-direction:column;align-items:stretch}
+.story-card .story-actions{margin-top:auto;padding-top:8px}
+.story-actions .btn{flex:1 1 auto}
+.bottom-nav{
+  gap:clamp(3px,1vw,10px);
+  padding-top:10px;
+  box-shadow:0 -8px 26px rgba(24,48,43,.06)
+}
+.nav-btn{min-height:54px;min-width:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.nav-btn b{font-size:11px;font-weight:800}
+.nav-btn span{line-height:1.15}
+.nav-btn.active{box-shadow:inset 0 0 0 1px #c9ddd2}
+.view{scroll-margin-top:90px}
+.view:focus{outline:none}
+#main-content:focus{outline:none}
+#main-content{scroll-margin-top:90px}
+.footer-note{line-height:1.6}
+[dir="rtl"] .lesson-example.bad{border-left:0;border-right:4px solid #d7795c}
+[dir="rtl"] .lesson-example.good{border-left:0;border-right:4px solid #4d9276}
+[dir="rtl"] .lesson-card,[dir="rtl"] .story-card{text-align:right}
+[dir="rtl"] .select-wrap{direction:rtl}
+[dir="rtl"] .quiz-option{text-align:right}
+@media(min-width:900px){
+  .app{padding-left:28px;padding-right:28px}
+  .lesson-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .story-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:38px 42px}
+  .panel{padding:26px}
+  .bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(620px,calc(100% - 40px));border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0}
+}
+@media(max-width:700px){
+  .app{padding-top:10px}
+  .topbar{gap:10px;margin-bottom:14px}
+  .top-actions{align-items:center}
+  .brandmark{width:42px;height:42px;flex-basis:42px;border-radius:14px}
+  .hero{border-radius:22px}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat .label{line-height:1.35}
+  .nav-btn{min-width:0;flex:1;padding:6px 2px}
+  .nav-btn b{font-size:10px}
+  .panel{padding:17px}
+  .writing-toolbar{align-items:flex-start}
+  .editor-meta{gap:10px}
+  .story-actions .btn{flex:1 1 calc(50% - 8px)}
+}
+@media(max-width:380px){
+  .app{padding-left:11px;padding-right:11px}
+  .brand p{font-size:11px}
+  .select-wrap{font-size:12px}
+  .select-wrap select{padding:9px 8px}
+  .stat{padding:11px 9px}
+  .stat .num{font-size:19px}
+  .nav-btn b{font-size:9px}
+  .coach-score{gap:6px}
+  .score{padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  .lesson-card:hover,.stat:hover{transform:none}
+  .btn:active,.chip:active,.quiz-option:active{transform:none}
+}
+
+
+/* Stage 3 learning and writing tools */
+.lesson-card.locked{opacity:.72;background:#f0eee8}
+.locked-label{color:#777}
+.apply-task{margin-top:22px;padding:18px;border:1px solid var(--line);border-radius:16px;background:#fbfaf6}
+.apply-task textarea{margin-top:7px;min-height:96px}
+.reflection-checks{display:grid;gap:9px;margin-top:13px}
+.reflection-checks label{display:flex;align-items:flex-start;gap:9px;font-size:13px;line-height:1.5}
+.reflection-checks input{width:18px;height:18px;flex:0 0 18px;margin:1px 0 0;accent-color:var(--green)}
+.apply-task #lessonReadiness{margin:12px 0 0}
+.goal-panel{margin:14px 0 8px;padding:13px 14px;background:#f6f3eb;border:1px solid var(--line);border-radius:14px}
+.goal-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}
+.goal-heading strong{font-size:13px}
+#wordGoal{max-width:120px;padding:8px 10px;margin-bottom:10px}
+.goal-track{height:9px;border-radius:99px;background:#e3e0d7;overflow:hidden}
+.goal-track>div{height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .2s ease}
+.timer-controls{align-items:center;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:12px 0}
+.timer-controls .timer{font-size:25px;font-weight:850;font-variant-numeric:tabular-nums}
+#completeLessonBtn:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:520px){
+ .apply-task{padding:13px}
+ .goal-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .timer-controls{align-items:flex-start;flex-direction:column}
+}
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="brandmark" aria-hidden="true">✍</div><div><h1>InkCraft</h1><p>Find your writing voice.</p></div></div>
+  <div class="top-actions">
+    <label class="select-wrap" for="languageSelect">Lesson language <select id="languageSelect" aria-label="Choose lesson language"></select></label>
+    <div class="lesson-status" id="starPill" aria-live="polite">★ 0 stars</div>
+  </div>
+</header>
+<main id="main-content" tabindex="-1">
+<section id="homeView" aria-labelledby="home-heading" class="view active">
+  <div class="hero"><div class="eyebrow">A little practice. A stronger voice.</div><h2 id="home-heading">Every great writer starts with one sentence.</h2><p>Learn the craft, try a new idea, and build stories that sound like you. No pressure. Just progress, one page at a time.</p><button class="btn light" data-action="continue">Continue learning <span aria-hidden="true">→</span></button></div>
+  <div class="stats">
+    <div class="stat"><div class="num" id="statLessons">0/12</div><div class="label">Lessons completed</div></div>
+    <div class="stat"><div class="num" id="statStars">0</div><div class="label">Stars earned</div></div>
+    <div class="stat"><div class="num" id="statStories">0</div><div class="label">Stories saved</div></div>
+  </div>
+  <div class="section-head"><div><h2>Your writing journey</h2><p id="progressText">Start with the first lesson.</p></div><strong id="progressPercent">0%</strong></div>
+  <div class="progress-track" role="progressbar" aria-label="Course completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar"><span id="progressFill" style="width:0%"></span></div>
+  <div class="section-head"><div><h2>Learn the craft</h2><p>12 bite-sized lessons to strengthen your storytelling.</p></div></div>
+  <div class="lesson-grid" id="homeLessons"></div>
+  <div class="footer-note">Your work is saved on this device. Export important stories as a backup.</div>
+</section>
+<section id="learnView" class="view" aria-labelledby="learn-heading">
+  <div class="section-head"><div><h2 id="learn-heading">Learn</h2><p>Explore one writing skill at a time.</p></div></div>
+  <div class="lesson-grid" id="lessonGrid"></div>
+</section>
+<section id="lessonView" class="view" aria-label="Lesson details">
+  <button class="btn outline small" data-action="back-learn">← All lessons</button>
+  <div id="lessonDetail"></div>
+</section>
+<section id="practiceView" class="view" aria-labelledby="practice-heading">
+  <div class="section-head"><div><h2 id="practice-heading">Practice studio</h2><p>Make space for a small idea. Let it grow.</p></div></div>
+  <div class="panel">
+    <div class="eyebrow" style="color:var(--orange)">Today's writing prompt</div><h3>A key that opens the wrong door</h3><p class="muted">Write a scene where someone discovers that a key opens a door they were never meant to find.</p>
+    <div class="chips"><button class="chip" data-starter="The key was warm in my palm, even though…">Start with a detail</button><button class="chip" data-starter="I heard a click behind the wall.">Start with a sound</button><button class="chip" data-starter="“That door has always been locked,” she said.">Start with dialogue</button></div>
+  </div>
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap"><h3 style="margin:0">Your writing space</h3></div>
+    <p class="small muted">Try writing for five minutes. The timer is optional; your words matter more than the clock.</p>
+    <label class="small" for="storyTitle">Story title</label><input id="storyTitle" aria-describedby="titleHelp" maxlength="80" placeholder="Give your story a title" style="margin:5px 0 4px"><span id="titleHelp" class="sr-only">Optional title, up to 80 characters.</span>
+    <label class="small" for="writeBox">Your draft</label><textarea id="writeBox" aria-describedby="editorHelp wordCount charCount" maxlength="20000" placeholder="Start anywhere. You can edit later…" spellcheck="true"></textarea>
+    <p id="editorHelp" class="sr-only">Your draft is saved on this device as you type. Export a backup before clearing browser data.</p><div class="goal-panel">
+      <div class="goal-heading"><label for="wordGoal" class="small">Writing goal</label><strong id="goalText">0 / 300 words</strong></div>
+      <input id="wordGoal" type="number" min="1" max="5000" value="300" inputmode="numeric" aria-label="Word count goal">
+      <div class="goal-track" id="goalBar" role="progressbar" aria-label="Writing goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="goalProgress"></div></div>
+    </div>
+    <div class="writing-toolbar"><div class="editor-meta"><span id="wordCount">0 words</span><span id="charCount">0 characters</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn outline small" id="undoBtn" data-action="undo" disabled>Undo</button><button class="btn outline small" id="redoBtn" data-action="redo" disabled>Redo</button></div></div>
+    <div class="writing-toolbar timer-controls"><div><div class="timer" id="timerDisplay" aria-live="off">05:00</div><span id="timerStatus" class="small muted" aria-live="polite">Ready when you are</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn soft small" data-action="timer">Start / Resume</button><button class="btn outline small" data-action="pause-timer">Pause</button><button class="btn outline small" data-action="reset-timer">Reset</button></div></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn primary" data-action="save-story">Save story</button><button class="btn outline" data-action="new-draft">New draft</button><button class="btn outline" data-action="send-to-coach">Review in coach</button><button class="btn outline" data-action="read-draft">Read aloud</button></div>
+    <p class="small muted" id="draftStatus" aria-live="polite">Draft autosaves on this device.</p>
+  </div>
+</section>
+<section id="coachView" class="view" aria-labelledby="coach-heading">
+  <div class="section-head"><div><h2 id="coach-heading">Writing coach</h2><p>Gentle, practical feedback to help you revise your own work.</p></div></div>
+  <div class="panel">
+    <h3>Take a fresh look at your draft</h3><p class="muted small">This offline coach checks writing patterns such as length, sentence variety, repeated words, and paragraph structure. It is not an AI reviewer and does not judge creativity or meaning.</p><span id="coachHint" class="sr-only">Paste up to 20,000 characters, then choose Review my draft.</span>
+    <textarea id="coachBox" aria-describedby="coachHint coachCount" placeholder="Paste a paragraph or story here…" maxlength="20000"></textarea>
+    <div class="writing-toolbar"><span class="small muted" id="coachCount">0 words</span><button class="btn primary" data-action="analyze">Review my draft</button></div>
+    <div id="coachResults" aria-live="polite"></div>
+  </div>
+</section>
+<section id="storiesView" class="view" aria-labelledby="stories-heading">
+  <div class="section-head"><div><h2 id="stories-heading">My stories</h2><p>Your saved ideas, drafts, and finished pieces.</p></div><button class="btn soft small" data-action="export-all">Export all</button></div>
+  <div id="storiesList"></div>
+</section>
+</main>
+</div>
+<nav class="bottom-nav" aria-label="Main navigation">
+<button class="nav-btn active" data-view="homeView" aria-label="Home" aria-current="page"><span aria-hidden="true">⌂</span><b>Home</b></button>
+<button class="nav-btn" data-view="learnView" aria-label="Learn"><span aria-hidden="true">▤</span><b>Learn</b></button>
+<button class="nav-btn" data-view="practiceView" aria-label="Practice"><span aria-hidden="true">✎</span><b>Practice</b></button>
+<button class="nav-btn" data-view="coachView" aria-label="Writing coach"><span aria-hidden="true">✧</span><b>Coach</b></button>
+<button class="nav-btn" data-view="storiesView" aria-label="My stories"><span aria-hidden="true">▣</span><b>Stories</b></button>\n<button class="nav-btn" data-view="settingsView" aria-label="Settings, backup and help"><span aria-hidden="true">⚙</span><b>More</b></button>
+</nav>
+
+<section class="view" id="settingsView" aria-labelledby="settingsHeading">
+ <div class="section-head"><div><div class="eyebrow" style="color:var(--orange)">Your device, your writing</div><h2 id="settingsHeading">Settings, backup & help</h2><p>Protect your progress and understand how InkCraft works.</p></div></div>
+ <div class="panel">
+  <h3>Backup your InkCraft data</h3>
+  <p class="muted">Export lessons, stars, language preference, saved stories, and your current draft as a versioned JSON file.</p>
+  <div class="writing-toolbar"><button class="btn primary" data-action="backup-export">Download full backup</button><label class="btn outline" for="backupFile">Restore from backup</label><input id="backupFile" type="file" accept="application/json,.json" hidden></div>
+  <p class="small muted" id="backupStatus" aria-live="polite">Keep a copy somewhere safe. Backups stay on your device unless you choose to move them.</p>
+ </div>
+ <div class="panel"><h3>Privacy & data storage</h3><p>InkCraft stores your progress, stories, language choice, and draft locally in this browser using browser storage. The core app does not require an account, paid API, remote database, or AI subscription. Clearing browser data, using private browsing, or changing devices may remove access to locally stored work. Export backups regularly.</p><p class="small muted">The Writing Coach is a local, rule-based text-pattern helper. It is not an AI model and does not send your writing to an AI service.</p></div>
+ <div class="panel"><h3>Offline use & installation</h3><p>When hosted over HTTPS, InkCraft can cache its app shell after a successful first visit. Reopen it from the same browser to use the cached version offline. Use your browser’s “Install app” or “Add to Home Screen” option when available. Service workers do not run from a directly opened file:// URL; the standalone HTML still works online or locally without PWA caching.</p><p class="small muted">An update may require one online reload so the browser can download the newest app shell.</p></div>
+ <div class="panel"><h3>Language coverage</h3><p>InkCraft retains all 29 lesson language datasets. The lesson content follows the selected dataset, but much of the surrounding navigation, controls, help, notifications, and editor interface remains English. English is therefore the interface fallback; a selected language must not be interpreted as a fully translated interface.</p><p class="small muted">See TRANSLATION-STATUS.md for the verified coverage statement.</p></div>
+ <div class="panel"><h3>Help & About</h3><p><strong>InkCraft</strong> helps you build creative-writing skills through 12 guided lessons, practice, reflection, a writing editor, saved stories, and a local writing coach.</p><p>Lesson completion requires a correct knowledge check, your own revision, and two reflection checks. Each lesson awards stars only once. Your stories and progress are stored in this browser.</p><p class="small muted">Version 4.0.0 · Privacy-conscious, browser-based learning app.</p></div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="translationData">{"FULL":{"en":[["Show Don't Tell","Let the reader SEE what is happening.","He was sad.","His eyes got wet. He looked down."],["The 3-Line Character","Describe a character in 3 lines.","He is a boy.","Leo has messy hair. He loves dragons. He hides his fear."],["Strong Verbs","Use a strong verb instead of weak + very.","He went very fast.","He sprinted down the road."],["The 5 Senses","Add see, hear, smell, taste, touch.","It was a nice day.","Sun warmed my face. Birds sang. Bread smelled sweet."],["Real Dialogue","People talk in short, real sentences.","He said he was sad.","\"Please don't go,\" he whispered."],["Pacing & Tension","Short sentences = fast. Long = slow.","He ran and ran and ran.","He ran. His heart pounded. Silence."],["Point of View","Pick one person to tell the story.","He was sad. She was happy.","I felt my hands shake. I guessed what she felt."],["Plot in 4 Beats","Beginning -> Problem -> Twist -> Ending.","Once there was a boy. The end.","Mia found a key. It opened a door. She had to choose."],["Finding Your Voice","Write like YOU talk.","The individual proceeded to ambulate.","I walked home slowly, kicking stones."],["Subtext","What they DON'T say is the real story.","\"I am angry,\" he said angrily.","\"Fine,\" he said, and looked away."],["Worldbuilding","Show your world little by little.","Planet Zorblax has 3 moons...","Twin moons rose. A boy whispered, \"Not again.\""],["Editing Like an Editor","First draft for you. Second for reader.","He was very very sad.","His eyes got wet. He walked slowly home."]],"tl":[["Ipakita, Huwag Sabihin","Hayaan mong MAKITA ng mambabasa.","Siya ay malungkot.","Nabasa ang kanyang mga mata. Yumuko siya."],["Karakter sa 3 Linya","Ilarawan sa 3 linya.","Siya ay lalaki.","Magulo buhok ni Leo. Mahilig sa dragon. Takot sa dilim."],["Malalakas na Pandiwa","Gumamit ng malakas na pandiwa.","Tumakbo siya ng mabilis.","Kumaripas siya sa daan."],["Ang 5 Pandama","Idagdag ang nakikita, naririnig, naamoy.","Maganda ang araw.","Mainit ang araw. Kumakanta ang ibon."],["Totoong Diyalogo","Maikli at totoo magsalita ang tao.","Sinabi niyang malungkot siya.","\"Huwag kang umalis,\" bulong niya."],["Pacing at Tension","Maikli = mabilis. Mahaba = mabagal.","Tumakbo siya ng tumakbo.","Tumakbo siya. Kumabog puso niya."],["Pananaw","Pumili ng isang magkukwento.","Malungkot siya. Masaya siya.","Nanginginig kamay ko."],["Plot sa 4 Beats","Simula -> Problema -> Twist -> Wakas.","May batang lalaki. Wakas.","Nakita ni Mia ang susi. Kailangan niyang pumili."],["Paghahanap ng Boses","Sumulat tulad ng pagsasalita mo.","Ang indibidwal ay naglakad.","Naglakad ako pauwi, mabagal."],["Subtext","Ang HINDI sinabi ang tunay na kwento.","\"Galit ako,\" sabi niya.","\"Ayos lang,\" sabi niya, tumingin sa iba."],["Worldbuilding","Ipakita ang mundo nang dahan-dahan.","Ang planetang Zorblax ay may 3 buwan...","Tumaas ang dalawang buwan. Bumulong ang bata."],["Pag-edit Tulad ng Editor","Unang draft para sa iyo. Pangalawa para sa mambabasa.","Siya ay sobrang malungkot.","Nabasa mata niya. Mabagal siyang umuwi."]],"tgl":[["Show Don't Tell","Let the reader SEE what is happening.","He was sad.","His eyes got wet. He looked down."],["3-Line Character","Describe a character in 3 lines.","He is a boy.","Leo has messy hair. He loves dragons."],["Strong Verbs","Use strong verb, not weak + very.","He went very fast.","He sprinted down the road."],["5 Senses","Add see, hear, smell, taste, touch.","It was a nice day.","Sun warmed my face. Birds sang."],["Real Dialogue","People talk short and real.","He said he was sad.","\"Please don't go,\" he whispered."],["Pacing","Short = fast. Long = slow.","He ran and ran.","He ran. Heart pounded. Silence."],["Point of View","Pick one person to tell story.","He was sad. She was happy.","I felt my hands shake."],["Plot in 4 Beats","Beginning -> Problem -> Twist -> Ending.","Once there was a boy. End.","Mia found a key. She had to choose."],["Finding Your Voice","Write like how you talk.","He proceeded to ambulate.","I walked home slowly."],["Subtext","What they DON'T say is real.","\"I am angry,\" he said.","\"Fine,\" he said, looked away."],["Worldbuilding","Show world little by little.","Planet Zorblax has 3 moons...","Twin moons rose. Boy whispered."],["Editing","First draft for you. Second for reader.","He was very very sad.","Eyes got wet. Walked slowly home."]],"zh":[["展示而不是讲述","让读者看到发生了什么。","他很伤心。","他的眼睛湿了。他低下了头。"],["三行人物","用三行描述人物。","他是一个男孩。","Leo头发乱糟糟。他喜欢龙。"],["有力的动词","用有力的动词。","他跑得很快。","他飞奔在路上。"],["五感","加入看到、听到、闻到。","今天天气不错。","阳光温暖我的脸。鸟儿在唱歌。"],["真实对话","人们说话简短真实。","他说他很难过。","“请不要走，”他低声说。"],["节奏与紧张","短句=快。长句=慢。","他跑啊跑啊跑。","他跑。心跳加速。安静。"],["视角","选一个人讲故事。","他伤心。她开心。","我的手在抖。"],["四拍情节","开头->问题->转折->结尾。","从前有个男孩。结束。","Mia找到一把钥匙。她必须选择。"],["找到你的声音","像你说话一样写。","该个体前行。","我慢慢走回家。"],["潜台词","没说出的话才是真的。","“我很生气，”他生气地说。","“好吧，”他说，移开了视线。"],["世界构建","一点一点展示世界。","Zorblax星球有3个月亮...","双月升起。男孩低语。"],["像编辑一样修改","第一稿给你。第二稿给读者。","他非常非常伤心。","眼睛湿了。慢慢走回家。"]],"ar":[["أظهر لا تخبر","دع القارئ يرى ما يحدث.","كان حزينا.","اغرورقت عيناه. نظر للأسفل."],["شخصية في 3 أسطر","صف شخصية في 3 أسطر.","إنه ولد.","شعر ليو فوضوي. يحب التنانين."],["أفعال قوية","استخدم فعلا قويا.","ركض بسرعة كبيرة.","انطلق مسرعا في الطريق."],["الحواس الخمس","أضف ما تراه وتسمعه وتشمه.","كان يوما جميلا.","الشمس دافئة. الطيور تغني."],["حوار حقيقي","الناس يتحدثون بجمل قصيرة.","قال إنه حزين.","\"لا تذهب أرجوك,\" همس."],["الإيقاع والتوتر","قصير = سريع. طويل = بطيء.","ركض وركض.","ركض. قلبه يخفق. صمت."],["وجهة النظر","اختر شخصا واحدا ليحكي.","كان حزينا. كانت سعيدة.","يداي ترتجفان."],["الحبكة في 4 نبضات","بداية -> مشكلة -> مفاجأة -> نهاية.","كان هناك ولد. النهاية.","وجدت ميا مفتاحا. عليها أن تختار."],["اعثر على صوتك","اكتب كما تتحدث.","تقدم الفرد.","مشيت للبيت ببطء."],["ما بين السطور","ما لا يقولونه هو الحقيقة.","\"أنا غاضب,\" قال بغضب.","\"حسنا,\" قال ونظر بعيدا."],["بناء العالم","أظهر عالمك شيئا فشيئا.","كوكب زوربلاكس له 3 أقمار...","طلع القمران. همس الولد."],["حرر مثل المحرر","المسودة الأولى لك. الثانية للقارئ.","كان حزينا جدا جدا.","اغرورقت عيناه. مشى ببطء."]],"ms":[["Tunjuk, Jangan Beritahu","Biarkan pembaca MELIHAT apa yang berlaku.","Dia sedih.","Matanya berair. Dia tunduk."],["Karakter 3 Baris","Huraikan watak dalam 3 baris.","Dia seorang budak.","Rambut Leo kusut. Dia suka naga."],["Kata Kerja Kuat","Gunakan kata kerja yang kuat.","Dia pergi sangat laju.","Dia berlari laju di jalan."],["5 Deria","Tambah lihat, dengar, bau, rasa, sentuh.","Hari yang baik.","Matahari hangat. Burung menyanyi."],["Dialog Sebenar","Orang bercakap pendek dan benar.","Dia kata dia sedih.","\"Tolong jangan pergi,\" bisiknya."],["Rentak & Ketegangan","Pendek = laju. Panjang = perlahan.","Dia berlari dan berlari.","Dia berlari. Jantung berdegup."],["Sudut Pandangan","Pilih seorang untuk bercerita.","Dia sedih. Dia gembira.","Tangan saya menggeletar."],["Plot 4 Rentak","Mula -> Masalah -> Twist -> Tamat.","Ada seorang budak. Tamat.","Mia jumpa kunci. Dia mesti pilih."],["Cari Suara Anda","Tulis seperti anda bercakap.","Individu itu berjalan.","Saya berjalan pulang perlahan."],["Subteks","Apa yang TIDAK dikatakan adalah benar.","\"Saya marah,\" katanya.","\"Baiklah,\" katanya, pandang lain."],["Bina Dunia","Tunjuk dunia sedikit demi sedikit.","Planet Zorblax ada 3 bulan...","Dua bulan naik. Budak berbisik."],["Edit Seperti Editor","Draf pertama untuk anda. Kedua untuk pembaca.","Dia sangat sangat sedih.","Mata berair. Jalan perlahan pulang."]],"ja":[["見せて、語るな","読者に見せましょう。","彼は悲しかった。","彼の目は濡れた。下を向いた。"],["3行キャラ","キャラを3行で描こう。","彼は男の子。","レオは髪がボサボサ。龍が好き。"],["強い動詞","強い動詞を使おう。","彼はとても速く行った。","彼は道を全力で走った。"],["五感","見た、聞いた、嗅いだを加えよう。","いい日だった。","太陽が顔を温めた。鳥が歌った。"],["リアルな会話","人は短くリアルに話す。","彼は悲しいと言った。","「行かないで」と彼はささやいた。"],["ペースと緊張","短い=速い。長い=遅い。","彼は走って走って。","彼は走った。心臓がドキドキ。"],["視点","語り手を一人選ぼう。","彼は悲しい。彼女は嬉しい。","私の手は震えた。"],["4ビートのプロット","始まり->問題->ひねり->結末。","昔々男の子がいた。終わり。","ミアは鍵を見つけた。選ばなければ。"],["自分の声","話すように書こう。","彼は歩行した。","ゆっくり家まで歩いた。"],["サブテキスト","言わないことが本当。","「怒ってる」と彼は怒って言った。","「いいよ」と彼は言い、目をそらした。"],["世界構築","世界を少しずつ見せよう。","ゾーブラックス星には月が3つ...","双月が昇った。少年がつぶやいた。"],["編集者みたいに直す","初稿は自分のため。二稿は読者のため。","彼はとてもとても悲しかった。","目は濡れた。ゆっくり歩いて帰った。"]],"es":[["Muestra, no digas","Deja que el lector VEA lo que pasa.","Él estaba triste.","Sus ojos se llenaron de lágrimas. Bajó la mirada."],["Personaje en 3 líneas","Describe un personaje en 3 líneas.","Él es un niño.","Leo tiene pelo desordenado. Ama dragones."],["Verbos fuertes","Usa un verbo fuerte, no débil + muy.","Fue muy rápido.","Corrió a toda velocidad por la calle."],["Los 5 sentidos","Añade ver, oír, oler, saborear, tocar.","Fue un día bonito.","El sol calentó mi cara. Los pájaros cantaban."],["Diálogo real","La gente habla corto y real.","Dijo que estaba triste.","\"No te vayas, por favor,\" susurró."],["Ritmo y tensión","Corto = rápido. Largo = lento.","Corrió y corrió y corrió.","Corrió. Su corazón latía. Silencio."],["Punto de vista","Elige una persona para contar.","Él triste. Ella feliz.","Sentí temblar mis manos."],["Trama en 4 tiempos","Inicio -> Problema -> Giro -> Final.","Había un niño. Fin.","Mia encontró una llave. Tenía que elegir."],["Encuentra tu voz","Escribe como hablas.","El individuo procedió a caminar.","Caminé a casa despacio."],["Subtexto","Lo que NO dicen es lo real.","\"Estoy enfadado,\" dijo enfadado.","\"Bien,\" dijo y miró a otro lado."],["Construir mundos","Muestra tu mundo poco a poco.","El planeta Zorblax tiene 3 lunas...","Dos lunas salieron. Un niño susurró."],["Editar como editor","Primer borrador para ti. Segundo para el lector.","Estaba muy muy triste.","Sus ojos se llenaron. Caminó despacio a casa."]],"id":[["Tunjukkan, Jangan Ceritakan","Biarkan pembaca MELIHAT apa yang terjadi.","Dia sedih.","Matanya basah. Dia menunduk."],["Karakter 3 Baris","Jelaskan karakter dalam 3 baris.","Dia anak laki-laki.","Rambut Leo berantakan. Dia suka naga."],["Kata Kerja Kuat","Gunakan kata kerja kuat.","Dia pergi sangat cepat.","Dia berlari kencang di jalan."],["5 Indera","Tambahkan lihat, dengar, cium, rasa, sentuh.","Hari yang bagus.","Matahari menghangatkan wajahku. Burung bernyanyi."],["Dialog Nyata","Orang bicara pendek dan nyata.","Dia bilang dia sedih.","\"Tolong jangan pergi,\" bisiknya."],["Ritme & Ketegangan","Pendek = cepat. Panjang = lambat.","Dia berlari dan berlari.","Dia berlari. Jantungnya berdegup."],["Sudut Pandang","Pilih satu orang untuk bercerita.","Dia sedih. Dia senang.","Tanganku gemetar."],["Plot 4 Ketukan","Awal -> Masalah -> Twist -> Akhir.","Ada anak laki-laki. Tamat.","Mia menemukan kunci. Dia harus memilih."],["Temukan Suaramu","Tulis seperti kamu bicara.","Individu itu berjalan.","Aku berjalan pulang perlahan."],["Subteks","Yang TIDAK dikatakan adalah yang nyata.","\"Aku marah,\" katanya marah.","\"Baiklah,\" katanya, memalingkan muka."],["Membangun Dunia","Tunjukkan duniamu sedikit demi sedikit.","Planet Zorblax punya 3 bulan...","Dua bulan terbit. Anak berbisik."],["Edit seperti Editor","Draf pertama untukmu. Kedua untuk pembaca.","Dia sangat sangat sedih.","Matanya basah. Dia berjalan pulang perlahan."]],"hi":[["दिखाओ, बताओ मत","पाठक को देखने दो क्या हो रहा है।","वह उदास था।","उसकी आँखें नम हो गईं। उसने नीचे देखा।"],["3-पंक्ति चरित्र","चरित्र को 3 पंक्तियों में बताओ।","वह एक लड़का है।","लियो के बाल बिखरे हैं। उसे ड्रैगन पसंद हैं।"],["मजबूत क्रियाएँ","कमजोर + बहुत के बजाय मजबूत क्रिया चुनो।","वह बहुत तेज़ गया।","वह सड़क पर तेज़ दौड़ा।"],["5 इंद्रियाँ","देखा, सुना, सूंघा, चखा, छुआ जोड़ो।","अच्छा दिन था।","धूप ने चेहरा गर्म किया। पक्षी गा रहे थे।"],["सच्चा संवाद","लोग छोटे और सच्चे वाक्य बोलते हैं।","उसने कहा वह उदास है।","\"कृपया मत जाओ,\" उसने फुसफुसाया।"],["लय और तनाव","छोटा = तेज़। लंबा = धीमा।","वह दौड़ा और दौड़ा।","वह दौड़ा। दिल तेज़ धड़का।"],["दृष्टिकोण","कहानी बताने के लिए एक व्यक्ति चुनो।","वह उदास। वह खुश।","मेरे हाथ काँपे।"],["4 बीट्स में कथानक","शुरुआत -> समस्या -> मोड़ -> अंत।","एक लड़का था। समाप्त।","मिया को चाबी मिली। उसे चुनना था।"],["अपनी आवाज़ खोजें","जैसे तुम बोलते हो वैसे लिखो।","व्यक्ति चल पड़ा।","मैं धीरे-धीरे घर चला।"],["अंतर्निहित अर्थ","जो वे नहीं कहते वही सच है।","\"मैं गुस्सा हूँ,\" उसने गुस्से में कहा।","\"ठीक है,\" उसने कहा, मुँह फेर लिया।"],["दुनिया बनाना","अपनी दुनिया थोड़ी-थोड़ी दिखाओ।","ज़ोर्ब्लैक्स ग्रह के 3 चाँद हैं...","दो चाँद निकले। लड़का फुसफुसाया।"],["संपादक की तरह संपादित करें","पहला ड्राफ्ट तुम्हारे लिए। दूसरा पाठक के लिए।","वह बहुत बहुत उदास था।","आँखें नम हुईं। धीरे घर चला।"]],"fr":[["Montre, ne dis pas","Laisse le lecteur VOIR ce qui se passe.","Il était triste.","Ses yeux se sont mouillés. Il a baissé les yeux."],["Personnage en 3 lignes","Décris un personnage en 3 lignes.","C'est un garçon.","Léo a les cheveux en bataille. Il adore les dragons."],["Verbes forts","Utilise un verbe fort, pas faible + très.","Il est allé très vite.","Il a sprinté dans la rue."],["Les 5 sens","Ajoute voir, entendre, sentir, goûter, toucher.","C'était une belle journée.","Le soleil a chauffé mon visage. Les oiseaux chantaient."],["Dialogue réel","Les gens parlent court et vrai.","Il a dit qu'il était triste.","\"Ne pars pas, s'il te plaît,\" murmura-t-il."],["Rythme et tension","Court = rapide. Long = lent.","Il a couru et couru.","Il a couru. Son cœur battait."],["Point de vue","Choisis une personne pour raconter.","Il triste. Elle contente.","Mes mains tremblaient."],["Intrigue en 4 temps","Début -> Problème -> Twist -> Fin.","Il y avait un garçon. Fin.","Mia a trouvé une clé. Elle devait choisir."],["Trouve ta voix","Écris comme tu parles.","L'individu a procédé à marcher.","Je suis rentré lentement."],["Sous-texte","Ce qu'ils ne disent PAS est vrai.","\"Je suis en colère,\" dit-il en colère.","\"D'accord,\" dit-il en regardant ailleurs."],["Créer un monde","Montre ton monde petit à petit.","La planète Zorblax a 3 lunes...","Deux lunes se sont levées. Un garçon a murmuré."],["Éditer comme un éditeur","Premier brouillon pour toi. Deuxième pour le lecteur.","Il était très très triste.","Yeux mouillés. Il est rentré lentement."]],"ko":[["보여주고, 말하지 마세요","독자가 보게 하세요.","그는 슬펐다.","그의 눈이 젖었다. 고개를 숙였다."],["3줄 캐릭터","캐릭터를 3줄로 묘사하세요.","그는 소년이다.","레오는 머리가 헝클어졌다. 용을 좋아한다."],["강한 동사","약한 동사 + 매우 대신 강한 동사를 쓰세요.","그는 매우 빨리 갔다.","그는 도로를 전력으로 달렸다."],["5가지 감각","보고, 듣고, 냄새 맡고, 맛보고, 만진 것을 더하세요.","좋은 날이었다.","햇살이 얼굴을 따뜻하게 했다. 새들이 노래했다."],["진짜 대화","사람들은 짧고 진짜처럼 말한다.","그는 슬프다고 말했다.","\"가지 마, 제발,\" 그가 속삭였다."],["페이싱과 긴장","짧음 = 빠름. 김 = 느림.","그는 달리고 달렸다.","그는 달렸다. 심장이 뛰었다."],["관점","이야기할 사람 한 명을 고르세요.","그는 슬펐다. 그녀는 기뻤다.","내 손이 떨렸다."],["4비트 플롯","시작 -> 문제 -> 반전 -> 결말.","옛날에 소년이 있었다. 끝.","미아는 열쇠를 찾았다. 선택해야 했다."],["너의 목소리 찾기","말하는 것처럼 쓰세요.","그는 걸어갔다.","천천히 집으로 걸어갔다."],["서브텍스트","말하지 않은 것이 진짜다.","\"화났어,\" 그가 화내며 말했다.","\"괜찮아,\" 그가 말하며 시선을 돌렸다."],["월드빌딩","세계를 조금씩 보여주세요.","조르블랙스 행성에는 달이 3개...","쌍둥이 달이 떴다. 소년이 속삭였다."],["편집자처럼 편집","첫 초안은 너를 위해. 두 번째는 독자를 위해.","그는 매우 매우 슬펐다.","눈이 젖었다. 천천히 집으로 걸어갔다."]],"pt":[["Mostre, não conte","Deixe o leitor VER o que acontece.","Ele estava triste.","Seus olhos ficaram molhados. Ele olhou para baixo."],["Personagem em 3 linhas","Descreva um personagem em 3 linhas.","Ele é um menino.","Leo tem cabelo bagunçado. Ama dragões."],["Verbos fortes","Use um verbo forte, não fraco + muito.","Ele foi muito rápido.","Ele correu rápido pela rua."],["Os 5 sentidos","Adicione ver, ouvir, cheirar, provar, tocar.","Foi um dia bom.","O sol aqueceu meu rosto. Pássaros cantavam."],["Diálogo real","As pessoas falam curto e real.","Ele disse que estava triste.","\"Por favor, não vá,\" ele sussurrou."],["Ritmo e tensão","Curto = rápido. Longo = lento.","Ele correu e correu.","Ele correu. Coração batia."],["Ponto de vista","Escolha uma pessoa para contar.","Ele triste. Ela feliz.","Minhas mãos tremiam."],["Enredo em 4 batidas","Início -> Problema -> Reviravolta -> Fim.","Havia um menino. Fim.","Mia achou uma chave. Ela tinha que escolher."],["Encontre sua voz","Escreva como você fala.","O indivíduo caminhou.","Caminhei para casa devagar."],["Subtexto","O que eles NÃO dizem é o real.","\"Estou com raiva,\" disse com raiva.","\"Tudo bem,\" disse e olhou para longe."],["Construir mundos","Mostre seu mundo aos poucos.","O planeta Zorblax tem 3 luas...","Duas luas subiram. Um menino sussurrou."],["Editar como editor","Primeiro rascunho para você. Segundo para o leitor.","Ele estava muito muito triste.","Olhos molhados. Caminhou devagar para casa."]],"de":[["Zeigen, nicht erzählen","Lass den Leser SEHEN, was passiert.","Er war traurig.","Seine Augen wurden feucht. Er sah nach unten."],["Charakter in 3 Zeilen","Beschreibe eine Figur in 3 Zeilen.","Er ist ein Junge.","Leo hat zerzauste Haare. Er liebt Drachen."],["Starke Verben","Nutze ein starkes Verb, nicht schwach + sehr.","Er ging sehr schnell.","Er sprintete die Straße hinunter."],["Die 5 Sinne","Füge hinzu, was du siehst, hörst, riechst.","Es war ein schöner Tag.","Die Sonne wärmte mein Gesicht. Vögel sangen."],["Echter Dialog","Menschen sprechen kurz und echt.","Er sagte, er sei traurig.","\"Bitte geh nicht,\" flüsterte er."],["Tempo und Spannung","Kurz = schnell. Lang = langsam.","Er rannte und rannte.","Er rannte. Sein Herz pochte."],["Perspektive","Wähle eine Person zum Erzählen.","Er traurig. Sie glücklich.","Meine Hände zitterten."],["Plot in 4 Beats","Anfang -> Problem -> Twist -> Ende.","Es gab einen Jungen. Ende.","Mia fand einen Schlüssel. Sie musste wählen."],["Finde deine Stimme","Schreibe, wie du sprichst.","Die Person ging.","Ich ging langsam nach Hause."],["Subtext","Was sie NICHT sagen, ist das Wahre.","\"Ich bin wütend,\" sagte er wütend.","\"Okay,\" sagte er und sah weg."],["Welt aufbauen","Zeige deine Welt Stück für Stück.","Der Planet Zorblax hat 3 Monde...","Zwei Monde gingen auf. Ein Junge flüsterte."],["Bearbeiten wie ein Editor","Erster Entwurf für dich. Zweiter für den Leser.","Er war sehr sehr traurig.","Augen feucht. Er ging langsam nach Hause."]],"zh-TW":[["展示而不是講述","讓讀者看到發生了什麼。","他很傷心。","他的眼睛濕了。他低下了頭。"],["三行人物","用三行描述人物。","他是一個男孩。","Leo頭髮亂糟糟。他喜歡龍。"],["有力的動詞","用有力的動詞。","他跑得很快。","他飛奔在路上。"],["五感","加入看到、聽到、聞到。","今天天氣不錯。","陽光溫暖我的臉。鳥兒在唱歌。"],["真實對話","人們說話簡短真實。","他說他很難過。","「請不要走，」他低聲說。"],["節奏與緊張","短句=快。長句=慢。","他跑啊跑啊跑。","他跑。心跳加速。安靜。"],["視角","選一個人講故事。","他傷心。她開心。","我的手在抖。"],["四拍情節","開頭->問題->轉折->結尾。","從前有個男孩。結束。","Mia找到一把鑰匙。她必須選擇。"],["找到你的聲音","像你說話一樣寫。","該個體前行。","我慢慢走回家。"],["潛台詞","沒說出的話才是真的。","「我很生氣，」他生氣地說。","「好吧，」他說，移開了視線。"],["世界構建","一點一點展示世界。","Zorblax星球有3個月亮...","雙月升起。男孩低語。"],["像編輯一樣修改","第一稿給你。第二稿給讀者。","他非常非常傷心。","眼睛濕了。慢慢走回家。"]],"vi":[["Cho thấy, đừng kể","Hãy để người đọc NHÌN thấy điều gì xảy ra.","Cậu ấy buồn.","Mắt cậu ướt. Cậu cúi xuống."],["Nhân vật 3 dòng","Mô tả nhân vật trong 3 dòng.","Cậu ấy là con trai.","Tóc Leo rối. Cậu thích rồng."],["Động từ mạnh","Dùng động từ mạnh, không yếu + rất.","Cậu ấy đi rất nhanh.","Cậu ấy chạy nhanh trên đường."],["5 giác quan","Thêm nhìn, nghe, ngửi, nếm, chạm.","Hôm nay đẹp.","Nắng ấm mặt tôi. Chim hót."],["Hội thoại thật","Mọi người nói ngắn và thật.","Cậu ấy nói cậu ấy buồn.","\"Đừng đi mà,\" cậu thì thầm."],["Nhịp độ và căng thẳng","Ngắn = nhanh. Dài = chậm.","Cậu chạy và chạy.","Cậu chạy. Tim đập mạnh."],["Góc nhìn","Chọn một người để kể chuyện.","Cậu buồn. Cô ấy vui.","Tay tôi run."],["Cốt truyện 4 nhịp","Bắt đầu -> Vấn đề -> Bất ngờ -> Kết thúc.","Có một cậu bé. Hết.","Mia tìm thấy chìa khóa. Cô ấy phải chọn."],["Tìm giọng của bạn","Viết như bạn nói.","Người đó bước đi.","Tôi đi bộ về nhà chậm rãi."],["Hàm ý","Điều họ KHÔNG nói mới là thật.","\"Tôi giận,\" cậu nói giận.","\"Ổn thôi,\" cậu nói, nhìn đi chỗ khác."],["Xây dựng thế giới","Cho thấy thế giới từng chút một.","Hành tinh Zorblax có 3 mặt trăng...","Hai mặt trăng mọc. Cậu bé thì thầm."],["Biên tập như biên tập viên","Bản nháp đầu cho bạn. Thứ hai cho độc giả.","Cậu rất rất buồn.","Mắt ướt. Đi bộ về nhà chậm rãi."]],"th":[["แสดง ไม่ใช่บอก","ให้ผู้อ่านเห็นว่าเกิดอะไรขึ้น.","เขาเศร้า.","ตาของเขาเปียก. เขาก้มลง."],["ตัวละคร 3 บรรทัด","อธิบายตัวละครใน 3 บรรทัด.","เขาเป็นเด็กชาย.","ผมของลีโอยุ่งเหยิง. เขาชอบมังกร."],["คำกริยาที่แข็งแรง","ใช้คำกริยาที่แข็งแรง.","เขาไปเร็วมาก.","เขาวิ่งเร็วบนถนน."],["5 ประสาทสัมผัส","เพิ่มเห็น ได้ยิน ได้กลิ่น ลิ้มรส สัมผัส.","วันนี้อากาศดี.","แดดอุ่นหน้าฉัน. นกร้อง."],["บทสนทนาจริง","คนพูดสั้นและจริง.","เขาบอกว่าเขาเศร้า.","\"อย่าไปนะ\" เขากระซิบ."],["จังหวะและความตึงเครียด","สั้น = เร็ว. ยาว = ช้า.","เขาวิ่งและวิ่ง.","เขาวิ่ง. หัวใจเต้นแรง."],["มุมมอง","เลือกคนหนึ่งมาเล่าเรื่อง.","เขาเศร้า. เธอมีความสุข.","มือของฉันสั่น."],["พล็อต 4 จังหวะ","เริ่มต้น -> ปัญหา -> หักมุม -> จบ.","มีเด็กชายคนหนึ่ง. จบ.","มีอาเจอกุญแจ. เธอต้องเลือก."],["ค้นหาเสียงของคุณ","เขียนเหมือนที่คุณพูด.","คนนั้นเดิน.","ฉันเดินกลับบ้านช้าๆ."],["ความหมายแฝง","สิ่งที่พวกเขาไม่พูดคือเรื่องจริง.","\"ฉันโกรธ\" เขาพูดอย่างโกรธ.","\"โอเค\" เขาพูด แล้วมองไปทางอื่น."],["สร้างโลก","แสดงโลกของคุณทีละนิด.","ดาว Zorblax มีดวงจันทร์ 3 ดวง...","ดวงจันทร์คู่ขึ้น. เด็กชายกระซิบ."],["แก้ไขเหมือนบรรณาธิการ","ฉบับร่างแรกสำหรับคุณ. ฉบับที่สองสำหรับผู้อ่าน.","เขาเศร้ามากมาก.","ตาเปียก. เดินกลับบ้านช้าๆ."]],"bn":[["দেখাও, বলো না","পাঠককে দেখতে দাও কী ঘটছে।","সে দুঃখী ছিল।","তার চোখ ভিজে গেল। সে নিচে তাকাল।"],["৩ লাইনের চরিত্র","চরিত্রকে ৩ লাইনে বর্ণনা করো।","সে একটা ছেলে।","লিওর চুল এলোমেলো। সে ড্রাগন ভালোবাসে।"],["শক্তিশালী ক্রিয়া","দুর্বল + খুব এর বদলে শক্তিশালী ক্রিয়া ব্যবহার করো।","সে খুব দ্রুত গেল।","সে রাস্তায় দৌড়ে গেল।"],["৫ ইন্দ্রিয়","দেখা, শোনা, গন্ধ, স্বাদ, স্পর্শ যোগ করো।","দিনটা ভালো ছিল।","রোদ মুখ গরম করল। পাখি গাইছিল।"],["বাস্তব সংলাপ","মানুষ ছোট আর সত্যি বাক্যে কথা বলে।","সে বলল সে দুঃখী।","\"যেও না প্লিজ,\" সে ফিসফিস করল।"],["গতি ও টান","ছোট = দ্রুত। লম্বা = ধীর।","সে দৌড়াল আর দৌড়াল।","সে দৌড়াল। হৃদয় ধড়ফড় করল।"],["দৃষ্টিভঙ্গি","গল্প বলার জন্য একজনকে বেছে নাও।","সে দুঃখী। সে খুশি।","আমার হাত কাঁপছিল।"],["৪ বিটে প্লট","শুরু -> সমস্যা -> মোড় -> শেষ।","একটা ছেলে ছিল। শেষ।","মিয়া চাবি পেল। তাকে বেছে নিতে হবে।"],["তোমার কণ্ঠ খুঁজে নাও","যেমন কথা বলো তেমন লেখো।","লোকটা হাঁটল।","আমি ধীরে ধীরে বাড়ি হাঁটলাম।"],["সাবটেক্সট","যা তারা বলে না সেটাই সত্যি।","\"আমি রেগে আছি,\" সে রেগে বলল।","\"ঠিক আছে,\" সে বলল, অন্যদিকে তাকাল।"],["বিশ্ব গড়া","তোমার বিশ্ব একটু একটু করে দেখাও।","জরব্ল্যাক্স গ্রহে ৩টা চাঁদ আছে...","দুটো চাঁদ উঠল। ছেলেটা ফিসফিস করল।"],["সম্পাদকের মতো সম্পাদনা","প্রথম খসড়া তোমার জন্য। দ্বিতীয় পাঠকের জন্য।","সে খুব খুব দুঃখী ছিল।","চোখ ভিজে গেল। ধীরে বাড়ি হাঁটল।"]],"ta":[["காட்டு, சொல்லாதே","வாசகர் பார்க்கட்டும் என்ன நடக்கிறது.","அவன் சோகமாக இருந்தான்.","அவன் கண்கள் ஈரமானது. கீழே பார்த்தான்."],["3 வரி கதாபாத்திரம்","கதாபாத்திரத்தை 3 வரியில் விவரி.","அவன் ஒரு பையன்.","லியோ முடி கலைந்தது. டிராகன் பிடிக்கும்."],["வலுவான வினைச்சொற்கள்","பலவீனமான + மிகவும் பதிலாக வலுவான வினைச்சொல் பயன்படுத்து.","அவன் மிக வேகமாக சென்றான்.","அவன் சாலையில் வேகமாக ஓடினான்."],["5 புலன்கள்","பார்த்தது, கேட்டது, மணம், சுவை, தொட்டது சேர்.","நல்ல நாள்.","சூரியன் முகத்தை சூடாக்கியது. பறவைகள் பாடின."],["உண்மையான உரையாடல்","மக்கள் குறுகிய, உண்மையான வாக்கியங்களில் பேசுகிறார்கள்.","அவன் சோகம் என்றான்.","\"போகாதே,\" அவன் மெதுவாக சொன்னான்."],["வேகம் & பதற்றம்","குறுகிய = வேகம். நீண்ட = மெதுவு.","அவன் ஓடி ஓடினான்.","அவன் ஓடினான். இதயம் துடித்தது."],["பார்வை","கதை சொல்ல ஒருவரை தேர்வு செய்.","அவன் சோகம். அவள் மகிழ்ச்சி.","என் கைகள் நடுங்கின."],["4 பீட் கதை","தொடக்கம் -> பிரச்சனை -> திருப்பம் -> முடிவு.","ஒரு பையன் இருந்தான். முடிவு.","மியா சாவி கண்டாள். தேர்வு செய்ய வேண்டும்."],["உன் குரலை கண்டுபிடி","நீ பேசுவது போல எழுது.","அவன் நடந்தான்.","மெதுவாக வீடு நடந்தேன்."],["உள்ளர்த்தம்","அவர்கள் சொல்லாததுதான் உண்மை.","\"நான் கோபம்,\" அவன் கோபமாக சொன்னான்.","\"சரி,\" அவன் சொல்லி வேறு பக்கம் பார்த்தான்."],["உலகை உருவாக்கு","உன் உலகை கொஞ்சம் கொஞ்சமாக காட்டு.","சோர்ப்ளாக்ஸ் கிரகத்தில் 3 நிலவுகள்...","இரட்டை நிலவுகள் எழுந்தன. பையன் முணுமுணுத்தான்."],["ஆசிரியர் போல திருத்து","முதல் வரைவு உனக்கு. இரண்டாவது வாசகருக்கு.","அவன் மிக மிக சோகமாக இருந்தான்.","கண்கள் ஈரமானது. மெதுவாக வீடு நடந்தான்."]],"it":[["Mostra, non dire","Lascia che il lettore VEDA cosa succede.","Era triste.","I suoi occhi si riempirono di lacrime. Abbassò lo sguardo."],["Personaggio in 3 righe","Descrivi un personaggio in 3 righe.","È un ragazzo.","Leo ha i capelli arruffati. Ama i draghi."],["Verbi forti","Usa un verbo forte, non debole + molto.","È andato molto veloce.","Ha corso veloce per la strada."],["I 5 sensi","Aggiungi visto, sentito, odorato, assaggiato, toccato.","Era una bella giornata.","Il sole ha scaldato la mia faccia. Gli uccelli cantavano."],["Dialogo reale","La gente parla in frasi brevi e vere.","Ha detto che era triste.","\"Non andare, per favore,\" sussurrò."],["Ritmo e tensione","Corto = veloce. Lungo = lento.","Ha corso e corso.","Ha corso. Il cuore batteva."],["Punto di vista","Scegli una persona per raccontare.","Lui triste. Lei felice.","Le mie mani tremavano."],["Trama in 4 battute","Inizio -> Problema -> Colpo di scena -> Fine.","C'era un ragazzo. Fine.","Mia ha trovato una chiave. Doveva scegliere."],["Trova la tua voce","Scrivi come parli.","L'individuo camminò.","Sono tornato a casa lentamente."],["Sottotesto","Ciò che NON dicono è la verità.","\"Sono arrabbiato,\" disse arrabbiato.","\"Va bene,\" disse e guardò altrove."],["Costruire mondi","Mostra il tuo mondo poco a poco.","Il pianeta Zorblax ha 3 lune...","Due lune sono sorte. Un ragazzo ha sussurrato."],["Modifica come un editor","Prima bozza per te. Seconda per il lettore.","Era molto molto triste.","Occhi pieni di lacrime. Tornò a casa lentamente."]],"ru":[["Покажи, не рассказывай","Пусть читатель УВИДИТ, что происходит.","Он был грустный.","Его глаза намокли. Он опустил взгляд."],["Персонаж в 3 строках","Опиши персонажа в 3 строках.","Он мальчик.","У Лео растрёпанные волосы. Он любит драконов."],["Сильные глаголы","Используй сильный глагол, а не слабый + очень.","Он пошёл очень быстро.","Он помчался по дороге."],["5 чувств","Добавь увиденное, услышанное, запах, вкус, прикосновение.","Был хороший день.","Солнце согрело моё лицо. Птицы пели."],["Настоящий диалог","Люди говорят короткими, настоящими фразами.","Он сказал, что ему грустно.","\"Пожалуйста, не уходи,\" прошептал он."],["Темп и напряжение","Коротко = быстро. Длинно = медленно.","Он бежал и бежал.","Он бежал. Сердце стучало."],["Точка зрения","Выбери одного человека для рассказа.","Он грустный. Она счастливая.","Мои руки дрожали."],["Сюжет в 4 такта","Начало -> Проблема -> Поворот -> Конец.","Был мальчик. Конец.","Миа нашла ключ. Она должна была выбрать."],["Найди свой голос","Пиши, как говоришь.","Человек пошёл.","Я медленно шёл домой."],["Подтекст","То, что они НЕ говорят, — правда.","\"Я злюсь,\" сказал он зло.","\"Ладно,\" сказал он и отвёл взгляд."],["Создание мира","Показывай свой мир понемногу.","У планеты Зорблакс 3 луны...","Взошли две луны. Мальчик прошептал."],["Редактируй как редактор","Первый черновик для тебя. Второй для читателя.","Он был очень очень грустный.","Глаза намокли. Он медленно шёл домой."]],"nl":[["Laat zien, vertel niet","Laat de lezer ZIEN wat er gebeurt.","Hij was verdrietig.","Zijn ogen werden nat. Hij keek naar beneden."],["Personage in 3 regels","Beschrijf een personage in 3 regels.","Hij is een jongen.","Leo heeft warrig haar. Hij houdt van draken."],["Sterke werkwoorden","Gebruik een sterk werkwoord.","Hij ging heel snel.","Hij sprintte de straat door."],["De 5 zintuigen","Voeg toe wat je ziet, hoort, ruikt.","Het was een mooie dag.","De zon verwarmde mijn gezicht. Vogels zongen."],["Echte dialoog","Mensen praten kort en echt.","Hij zei dat hij verdrietig was.","\"Ga alsjeblieft niet,\" fluisterde hij."],["Tempo en spanning","Kort = snel. Lang = langzaam.","Hij rende en rende.","Hij rende. Zijn hart bonkte."],["Perspectief","Kies één persoon om te vertellen.","Hij verdrietig. Zij blij.","Mijn handen trilden."],["Plot in 4 beats","Begin -> Probleem -> Twist -> Einde.","Er was een jongen. Einde.","Mia vond een sleutel. Ze moest kiezen."],["Vind je stem","Schrijf zoals je praat.","De persoon liep.","Ik liep langzaam naar huis."],["Subtekst","Wat ze NIET zeggen is het echte.","\"Ik ben boos,\" zei hij boos.","\"Oké,\" zei hij en keek weg."],["Wereld bouwen","Laat je wereld beetje bij beetje zien.","De planeet Zorblax heeft 3 manen...","Twee manen kwamen op. Een jongen fluisterde."],["Bewerk als een editor","Eerste versie voor jou. Tweede voor de lezer.","Hij was heel heel verdrietig.","Ogen nat. Hij liep langzaam naar huis."]],"pl":[["Pokaż, nie opowiadaj","Pozwól czytelnikowi ZOBACZYĆ, co się dzieje.","Był smutny.","Jego oczy zwilgotniały. Spojrzał w dół."],["Postać w 3 linijkach","Opisz postać w 3 linijkach.","To chłopiec.","Leo ma potargane włosy. Kocha smoki."],["Mocne czasowniki","Użyj mocnego czasownika.","Poszedł bardzo szybko.","Pobiegł sprintem ulicą."],["5 zmysłów","Dodaj to, co widzisz, słyszysz, czujesz.","Był ładny dzień.","Słońce ogrzało moją twarz. Ptaki śpiewały."],["Prawdziwy dialog","Ludzie mówią krótko i prawdziwie.","Powiedział, że jest smutny.","\"Proszę, nie odchodź,\" szepnął."],["Tempo i napięcie","Krótko = szybko. Długo = wolno.","Biegł i biegł.","Biegł. Serce waliło."],["Punkt widzenia","Wybierz jedną osobę do opowiadania.","On smutny. Ona szczęśliwa.","Moje ręce drżały."],["Fabuła w 4 bitach","Początek -> Problem -> Zwrot -> Koniec.","Był chłopiec. Koniec.","Mia znalazła klucz. Musiała wybrać."],["Znajdź swój głos","Pisz tak, jak mówisz.","Osoba szła.","Szedłem powoli do domu."],["Podtekst","To, czego NIE mówią, jest prawdziwe.","\"Jestem zły,\" powiedział ze złością.","\"Dobra,\" powiedział i odwrócił wzrok."],["Budowanie świata","Pokazuj swój świat po trochu.","Planeta Zorblax ma 3 księżyce...","Wzeszły dwa księżyce. Chłopiec szepnął."],["Edytuj jak redaktor","Pierwszy szkic dla ciebie. Drugi dla czytelnika.","Był bardzo bardzo smutny.","Oczy wilgotne. Szedł powoli do domu."]],"fa":[["نشان بده، نگو","بگذار خواننده ببیند چه اتفاقی می‌افتد.","او غمگین بود.","چشم‌هایش خیس شد. پایین را نگاه کرد."],["شخصیت در ۳ خط","شخصیت را در ۳ خط توصیف کن.","او یک پسر است.","موهای لئو ژولیده است. او اژدها دوست دارد."],["فعل‌های قوی","فعل قوی استفاده کن.","او خیلی سریع رفت.","او در خیابان دوید."],["۵ حس","آنچه می‌بینی، می‌شنوی، بو می‌کنی را اضافه کن.","روز خوبی بود.","خورشید صورتم را گرم کرد. پرنده‌ها آواز می‌خواندند."],["گفت‌وگوی واقعی","مردم کوتاه و واقعی حرف می‌زنند.","او گفت غمگین است.","\"لطفاً نرو،\" او زمزمه کرد."],["ریتم و تنش","کوتاه = سریع. بلند = کند.","او دوید و دوید.","او دوید. قلبش می‌تپید."],["زاویه دید","یک نفر را برای روایت انتخاب کن.","او غمگین. او خوشحال.","دست‌هایم می‌لرزید."],["طرح در ۴ ضرب","شروع -> مشکل -> پیچش -> پایان.","پسری بود. پایان.","میا کلید پیدا کرد. او باید انتخاب می‌کرد."],["صدای خودت را پیدا کن","مثل حرف زدنت بنویس.","شخص راه رفت.","آهسته به خانه رفتم."],["زیرمتن","آنچه نمی‌گویند واقعی است.","\"من عصبانی‌ام،\" او با عصبانیت گفت.","\"باشه،\" او گفت و به جای دیگری نگاه کرد."],["ساختن جهان","دنیایت را کم‌کم نشان بده.","سیاره زوربلاکس ۳ ماه دارد...","دو ماه بالا آمدند. پسری زمزمه کرد."],["مثل ویراستار ویرایش کن","پیش‌نویس اول برای تو. دوم برای خواننده.","او خیلی خیلی غمگین بود.","چشم‌ها خیس شد. آهسته به خانه رفت."]],"ur":[["دکھاؤ، بتاؤ مت","قاری کو دیکھنے دو کیا ہو رہا ہے۔","وہ اداس تھا۔","اس کی آنکھیں نم ہو گئیں۔ اس نے نیچے دیکھا۔"],["3 لائنوں میں کردار","کردار کو 3 لائنوں میں بیان کرو۔","وہ ایک لڑکا ہے۔","لیو کے بال بکھرے ہیں۔ اسے ڈریگن پسند ہیں۔"],["مضبوط فعل","کمزور + بہت کے بجائے مضبوط فعل استعمال کرو۔","وہ بہت تیز گیا۔","وہ سڑک پر تیزی سے دوڑا۔"],["5 حواس","دیکھا، سنا، سونگھا، چکھا، چھوا شامل کرو۔","اچھا دن تھا۔","دھوپ نے چہرہ گرم کیا۔ پرندے گا رہے تھے۔"],["حقیقی مکالمہ","لوگ چھوٹے اور سچے جملے بولتے ہیں۔","اس نے کہا وہ اداس ہے۔","\"براہ کرم مت جاؤ،\" اس نے سرگوشی کی۔"],["رفتار اور تناؤ","چھوٹا = تیز۔ لمبا = آہستہ۔","وہ دوڑا اور دوڑا۔","وہ دوڑا۔ دل تیز دھڑکا۔"],["نقطہ نظر","کہانی سنانے کے لیے ایک شخص چنو۔","وہ اداس۔ وہ خوش۔","میرے ہاتھ کانپ رہے تھے۔"],["4 بیٹس میں پلاٹ","شروع -> مسئلہ -> موڑ -> اختتام۔","ایک لڑکا تھا۔ ختم۔","میا کو چابی ملی۔ اسے چننا تھا۔"],["اپنی آواز تلاش کرو","جیسے تم بولتے ہو ویسے لکھو۔","شخص چلا۔","میں آہستہ آہستہ گھر چلا۔"],["ذیلی متن","جو وہ نہیں کہتے وہی سچ ہے۔","\"میں غصے میں ہوں،\" اس نے غصے سے کہا۔","\"ٹھیک ہے،\" اس نے کہا، نظر ہٹا لی۔"],["دنیا بنانا","اپنی دنیا تھوڑی تھوڑی دکھاؤ۔","سیارہ زوربلیکس کے 3 چاند ہیں...","دو چاند نکلے۔ لڑکے نے سرگوشی کی۔"],["ایڈیٹر کی طرح ترمیم کرو","پہلا مسودہ تمہارے لیے۔ دوسرا قاری کے لیے۔","وہ بہت بہت اداس تھا۔","آنکھیں نم ہوئیں۔ آہستہ گھر چلا۔"]],"he":[["תראה, אל תספר","תן לקורא לראות מה קורה.","הוא היה עצוב.","עיניו התמלאו דמעות. הוא הביט למטה."],["דמות ב-3 שורות","תאר דמות ב-3 שורות.","הוא ילד.","ליאו יש שיער פרוע. הוא אוהב דרקונים."],["פעלים חזקים","השתמש בפועל חזק.","הוא הלך מאוד מהר.","הוא רץ מהר ברחוב."],["5 החושים","הוסף מה אתה רואה, שומע, מריח.","היה יום יפה.","השמש חיממה את פניי. ציפורים שרו."],["דיאלוג אמיתי","אנשים מדברים קצר ואמיתי.","הוא אמר שהוא עצוב.","\"בבקשה אל תלך,\" הוא לחש."],["קצב ומתח","קצר = מהיר. ארוך = איטי.","הוא רץ ורץ.","הוא רץ. הלב דפק."],["נקודת מבט","בחר אדם אחד לספר.","הוא עצוב. היא שמחה.","הידיים שלי רעדו."],["עלילה ב-4 פעימות","התחלה -> בעיה -> תפנית -> סוף.","היה ילד. הסוף.","מיה מצאה מפתח. היא הייתה צריכה לבחור."],["מצא את הקול שלך","כתוב כמו שאתה מדבר.","האדם הלך.","הלכתי הביתה לאט."],["תת-טקסט","מה שהם לא אומרים זה האמיתי.","\"אני כועס,\" הוא אמר בכעס.","\"בסדר,\" הוא אמר והביט הצידה."],["בניית עולם","הראה את העולם שלך לאט לאט.","לכוכב זורבלקס יש 3 ירחים...","שני ירחים עלו. ילד לחש."],["ערוך כמו עורך","טיוטה ראשונה בשבילך. שנייה בשביל הקורא.","הוא היה מאוד מאוד עצוב.","עיניים דומעות. הוא הלך הביתה לאט."]],"sw":[["Onyesha, Usiseme","Mwache msomaji AONE kinachotokea.","Alikuwa na huzuni.","Macho yake yaliloa. Alitazama chini."],["Mhusika wa Mistari 3","Eleza mhusika kwa mistari 3.","Yeye ni mvulana.","Nywele za Leo zimechafuka. Anapenda majoka."],["Vitenzi Imara","Tumia kitenzi imara.","Alikwenda haraka sana.","Alikimbia haraka barabarani."],["Hisia 5","Ongeza unachokiona, kusikia, kunusa.","Ilikuwa siku nzuri.","Jua liliwasha uso wangu. Ndege waliimba."],["Mazungumzo Halisi","Watu huongea fupi na halisi.","Alisema ana huzuni.","\"Tafadhali usiende,\" alinong'ona."],["Mwendo na Mvutano","Fupi = haraka. Ndefu = polepole.","Alikimbia na kukimbia.","Alikimbia. Moyo ulidunda."],["Mtazamo","Chagua mtu mmoja kusimulia.","Yeye huzuni. Yeye furaha.","Mikono yangu ilitetemeka."],["Plot kwa Beats 4","Mwanzo -> Tatizo -> Twist -> Mwisho.","Kulikuwa na mvulana. Mwisho.","Mia alipata ufunguo. Alipaswa kuchagua."],["Tafuta Sauti Yako","Andika kama unavyoongea.","Mtu alitembea.","Nilitembea nyumbani polepole."],["Maana Siri","Wasiyoyasema ndiyo ya kweli.","\"Nimekasirika,\" alisema kwa hasira.","\"Sawa,\" alisema, akatazama pembeni."],["Kujenga Ulimwengu","Onyesha ulimwengu wako kidogo kidogo.","Sayari Zorblax ina miezi 3...","Miezi miwili ilichomoza. Mvulana alinong'ona."],["Hariri kama Mhariri","Rasimu ya kwanza kwa ajili yako. Ya pili kwa msomaji.","Alikuwa na huzuni sana sana.","Macho yaliloa. Alitembea nyumbani polepole."]],"tr":[["Göster, Anlatma","Okuyucunun ne olduğunu GÖRMESİNE izin ver.","Üzgündü.","Gözleri doldu. Aşağı baktı."],["3 Satırlık Karakter","Bir karakteri 3 satırda anlat.","O bir çocuk.","Leo'nun saçı dağınık. Ejderhaları seviyor."],["Güçlü Fiiller","Zayıf + çok yerine güçlü fiil kullan.","Çok hızlı gitti.","Sokakta hızla koştu."],["5 Duyu","Gördüğünü, duyduğunu, kokladığını ekle.","Güzel bir gündü.","Güneş yüzümü ısıttı. Kuşlar şarkı söyledi."],["Gerçek Diyalog","İnsanlar kısa ve gerçek konuşur.","Üzgün olduğunu söyledi.","\"Lütfen gitme,\" diye fısıldadı."],["Tempo ve Gerilim","Kısa = hızlı. Uzun = yavaş.","Koştu ve koştu.","Koştu. Kalbi çarpıyordu."],["Bakış Açısı","Anlatmak için bir kişi seç.","O üzgün. O mutlu.","Ellerim titriyordu."],["4 Vuruşta Kurgu","Başlangıç -> Sorun -> Dönüş -> Son.","Bir çocuk vardı. Son.","Mia bir anahtar buldu. Seçmesi gerekiyordu."],["Sesini Bul","Konuştuğun gibi yaz.","Kişi yürüdü.","Eve yavaşça yürüdüm."],["Alt Metin","Söylemedikleri gerçektir.","\"Kızgınım,\" dedi öfkeyle.","\"Tamam,\" dedi ve başka tarafa baktı."],["Dünya Kurma","Dünyanı azar azar göster.","Zorblax gezegeninin 3 ayı var...","İki ay doğdu. Bir çocuk fısıldadı."],["Editör Gibi Düzenle","İlk taslak senin için. İkincisi okuyucu için.","Çok çok üzgündü.","Gözler doldu. Eve yavaşça yürüdü."]],"ceb":[["Ipakita, Ayaw Lang Isulti","Pasagdi nga MAKITA sa magbabasa unsa ang nahitabo.","Siya naguol.","Nabasa iyang mga mata. Mipaubos siya."],["Karakter sa 3 ka Linya","Ihulagway ang karakter sa 3 ka linya.","Lalaki siya.","Gubot buhok ni Leo. Ganahan siya og dragon."],["Kusog nga mga Berbo","Gamit og kusog nga berbo.","Miadto siya nga paspas kaayo.","Midagan siya nga paspas sa dalan."],["Ang 5 ka Pandungog","Idugang ang makita, madungog, masimhot.","Nindot nga adlaw.","Init ang adlaw sa akong nawong. Nanganta ang mga langgam."],["Tinuod nga Diyalogo","Mubo ug tinuod magstorya ang mga tawo.","Miingon siya nga naguol siya.","\"Ayaw palihog paglakaw,\" hunghong niya."],["Pacing ug Tension","Mubo = paspas. Taas = hinay.","Midagan siya ug midagan.","Midagan siya. Mipitik iyang kasingkasing."],["Panan-aw","Pagpili og usa ka tawo nga mosulti.","Siya naguol. Siya malipayon.","Nangurog akong mga kamot."],["Plot sa 4 ka Beats","Sugod -> Problema -> Twist -> Katapusan.","Adunay batang lalaki. Katapusan.","Nakita ni Mia ang yawi. Kinahanglan siyang mopili."],["Pangitaa Imong Tingog","Sulat sama sa imong pagsulti.","Milakaw ang tawo.","Hinay akong milakaw pauli."],["Subtext","Ang WALA nila isulti mao ang tinuod.","\"Nasuko ko,\" ingon niya nga nasuko.","\"Okay,\" ingon niya, mitan-aw sa lain."],["Worldbuilding","Ipakita imong kalibutan hinay-hinay.","Ang planetang Zorblax naay 3 ka bulan...","Mitubo ang duha ka bulan. Mihunghong ang bata."],["Pag-edit Sama sa Editor","Unang draft para nimo. Ikaduha para sa magbabasa.","Naguol kaayo kaayo siya.","Nabasa mata niya. Hinay siyang miuli."]]},"LANGS":[["en","English - Full ✅ Batch 1"],["tl","Tagalog - Full ✅ Batch 1"],["tgl","Taglish - Full ✅ Batch 1"],["zh","中文 Simplified - Full ✅ Batch 1"],["ar","العربية Arabic - Full ✅ Batch 1"],["ms","Bahasa Melayu - Full ✅ Batch 1"],["ja","日本語 Japanese - Full ✅ Batch 1"],["es","Español - Full ✅ Batch 2"],["id","Bahasa Indonesia - Full ✅ Batch 2"],["hi","हिन्दी - Full ✅ Batch 2"],["fr","Français - Full ✅ Batch 2"],["ko","한국어 - Full ✅ Batch 2"],["pt","Português - Full ✅ Batch 2"],["de","Deutsch - Full ✅ Batch 2"],["zh-TW","中文 Traditional - Full ✅ Batch 3"],["vi","Tiếng Việt - Full ✅ Batch 3"],["th","ไทย - Full ✅ Batch 3"],["bn","বাংলা - Full ✅ Batch 3"],["ta","தமிழ் - Full ✅ Batch 3"],["it","Italiano - Full ✅ Batch 3"],["ru","Русский - Full ✅ Batch 3"],["nl","Nederlands Dutch - Full ✅ Batch 4"],["pl","Polski Polish - Full ✅ Batch 4"],["fa","فارسی Persian - Full ✅ Batch 4"],["ur","اردو Urdu - Full ✅ Batch 4"],["he","עברית Hebrew - Full ✅ Batch 4"],["sw","Kiswahili Swahili - Full ✅ Batch 4"],["tr","Türkçe Turkish - Full ✅ Batch 4"],["ceb","Cebuano - Full ✅ Batch 4"]]}</script>
+<script>
+'use strict';
+const DATA=JSON.parse(document.getElementById('translationData').textContent);
+const LANGS=DATA.LANGS, LESSONS=DATA.FULL;
+const $=id=>document.getElementById(id);
+const readStorage=(key)=>{try{return localStorage.getItem(key)}catch{return null}};
+const safeParse=(key,fallback)=>{try{const v=JSON.parse(readStorage(key));return v??fallback}catch{return fallback}};
+const state={language:readStorage('ink_language')||'en',stars:(Number.isFinite(Number(readStorage('ink_stars')||0))?Math.max(0,Number(readStorage('ink_stars')||0)):0),done:new Set(safeParse('ink_done',[]).filter(n=>Number.isInteger(n)&&n>=0&&n<12)),stories:safeParse('ink_stories',[]).filter(s=>s&&typeof s.text==='string'),currentLesson:0,timer:null,seconds:300,wordGoal:300};
+if(!LESSONS[state.language])state.language='en';
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(error){notify('Save failed: browser storage is unavailable or full. Export a backup before continuing.');const status=$('draftStatus');if(status)status.textContent='Save failed. Your latest edits may not be stored; export a backup.';return false}}
+function exportBackup(){
+ const data={format:'inkcraft-backup',backupVersion:1,appVersion:'4.0.0',createdAt:new Date().toISOString(),data:{}};
+ try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ink_')){const raw=localStorage.getItem(k);data.data[k]=JSON.parse(raw)}}}
+ catch(e){notify('Could not read browser data for backup. Check storage permissions.');return}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='inkcraft-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url);
+ if($('backupStatus'))$('backupStatus').textContent='Backup exported. Store this JSON file somewhere safe.';
+}
+function validateBackup(x){
+ if(!x||typeof x!=='object'||x.format!=='inkcraft-backup'||x.backupVersion!==1||!x.data||typeof x.data!=='object'||Array.isArray(x.data))throw Error('This is not a supported InkCraft backup (version 1).');
+ const allowed=new Set(['ink_language','ink_stars','ink_done','ink_stories','ink_draft']);
+ for(const [k,v] of Object.entries(x.data)){if(!allowed.has(k))continue;
+  if(k==='ink_language'&&(typeof v!=='string'||!LANGS.some(l=>l[0]===v)))throw Error('The backup contains an unsupported language setting.');
+  if(k==='ink_stars'&&(!Number.isFinite(Number(v))||Number(v)<0))throw Error('The backup contains invalid star progress.');
+  if(k==='ink_done'&&(!Array.isArray(v)||v.some(n=>!Number.isInteger(n)||n<0||n>11)))throw Error('The backup contains invalid lesson progress.');
+  if(k==='ink_stories'&&(!Array.isArray(v)||v.some(a=>!a||typeof a.text!=='string'||typeof a.title!=='string')))throw Error('The backup contains invalid saved stories.');
+  if(k==='ink_draft'&&v!==null&&(!v||typeof v!=='object'||typeof v.text!=='string'||typeof v.title!=='string'))throw Error('The backup contains an invalid draft.');
+ }
+ return x.data;
+}
+async function importBackup(file){
+ try{
+  if(!file||file.size>10*1024*1024)throw Error('Choose a JSON backup smaller than 10 MB.');
+  const parsed=JSON.parse(await file.text()),incoming=validateBackup(parsed);
+  const replace=confirm('A valid backup was found. OK = replace current InkCraft data. Cancel = choose whether to merge instead.');
+  let merged={...incoming};
+  if(!replace){
+   if(!confirm('Merge backup with current data? Existing stories and completed lessons will be kept; duplicate story IDs will be skipped.'))return;
+   const current={};for(const k of Object.keys(incoming)){try{current[k]=JSON.parse(localStorage.getItem(k))}catch{current[k]=null}}
+   if(Array.isArray(incoming.ink_done))merged.ink_done=[...new Set([...(current.ink_done||[]),...incoming.ink_done])];
+   if(Array.isArray(incoming.ink_stories)){const ids=new Set((current.ink_stories||[]).map(x=>x.id).filter(Boolean));merged.ink_stories=[...(current.ink_stories||[]),...incoming.ink_stories.filter(x=>!x.id||!ids.has(x.id))]}
+   merged.ink_stars=Math.max(Number(current.ink_stars)||0,Number(incoming.ink_stars)||0);
+   if(!incoming.ink_draft)delete merged.ink_draft;
+  }else{
+   // Keep a downloadable snapshot of the current state before a destructive restore.
+   const snapshot={format:'inkcraft-backup',backupVersion:1,appVersion:'4.0.0',createdAt:new Date().toISOString(),data:{}};
+   for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('ink_')){try{snapshot.data[k]=JSON.parse(localStorage.getItem(k))}catch{}}}
+   const b=new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='inkcraft-pre-restore-'+Date.now()+'.json';a.click();URL.revokeObjectURL(u);
+  }
+  const keys=['ink_language','ink_stars','ink_done','ink_stories','ink_draft'];
+  if(replace)keys.forEach(k=>localStorage.removeItem(k));
+  for(const [k,v] of Object.entries(merged))if(keys.includes(k))localStorage.setItem(k,JSON.stringify(v));
+  location.reload();
+ }catch(e){notify('Restore not completed: '+(e.message||'Invalid backup file.'));if($('backupStatus'))$('backupStatus').textContent=e.message||'Invalid backup file.'}
+}
+// Give stories from older InkCraft versions stable IDs so editing targets the correct story.
+let migratedStories=false;state.stories.forEach((story,index)=>{if(!story.id){story.id='legacy-'+Date.now()+'-'+index;migratedStories=true}if(!story.title)story.title='Untitled story'});if(migratedStories)persist('ink_stories',state.stories);
+function notify(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(notify.timeout);notify.timeout=setTimeout(()=>el.classList.remove('show'),2400)}
+function lesson(i){return (LESSONS[state.language]||LESSONS.en)[i]||LESSONS.en[i]}
+function rtl(){return ['ar','fa','ur','he'].includes(state.language)}
+function setLanguage(code){if(!LESSONS[code])return;state.language=code;persist('ink_language',code);document.documentElement.lang=code;document.documentElement.dir=rtl()?'rtl':'ltr';renderAll();notify('Lesson language updated.')}
+function nav(view){
+ const target=document.getElementById(view);if(!target)return;
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===view));
+ const navView=view==='lessonView'?'learnView':view;
+ document.querySelectorAll('.nav-btn').forEach(b=>{
+   const active=b.dataset.view===navView;
+   b.classList.toggle('active',active);
+   if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+ });
+ window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ if(view==='storiesView')renderStories();
+}
+function updateStats(){const count=state.done.size;const pct=Math.round(count/12*100);$('statLessons').textContent=`${count}/12`;$('statStars').textContent=state.stars;$('statStories').textContent=state.stories.length;$('starPill').textContent=`★ ${state.stars} stars`;$('progressText').textContent=count===12?'All lessons complete. Keep writing!':`${12-count} lessons left in your first writing journey.`;$('progressPercent').textContent=pct+'%';$('progressFill').style.width=pct+'%';$('progressBar').setAttribute('aria-valuenow',pct)}
+function firstUnlockedLesson(){return Array.from({length:12},(_,i)=>i).find(i=>!state.done.has(i))??11}
+function cardMarkup(i){
+ const l=lesson(i),complete=state.done.has(i),locked=!complete&&i>firstUnlockedLesson();
+ return `<article class="lesson-card ${locked?'locked':''}">
+ <div class="lesson-top"><span class="lesson-no">LESSON ${String(i+1).padStart(2,'0')}</span>${complete?'<span class="lesson-status">✓ Completed</span>':locked?'<span class="lesson-status locked-label">🔒 Locked</span>':''}</div>
+ <h3>${escapeHTML(l[0])}</h3><p>${escapeHTML(l[1])}</p>
+ <button class="btn ${complete?'soft':'outline'}" data-open-lesson="${i}" ${locked?'disabled aria-disabled="true"':''}>${complete?'Review lesson':locked?'Complete earlier lessons':'Start lesson'} →</button>
+ </article>`
+}
+function renderLessons(){$('homeLessons').innerHTML=Array.from({length:3},(_,i)=>cardMarkup(i)).join('')+`<article class="lesson-card" style="justify-content:center;background:#f3eee3"><h3>Ready for more?</h3><p>Explore all 12 lessons and keep building your skills.</p><button class="btn soft" data-view="learnView">View all lessons →</button></article>`;$('lessonGrid').innerHTML=Array.from({length:12},(_,i)=>cardMarkup(i)).join('')}
+let lessonCheckPassed=false;
+function refreshLessonCompletion(){
+ const response=$('lessonRevision')?.value.trim()||'';
+ const skill=$('revisionSkillCheck')?.checked||false;
+ const clarity=$('revisionClarityCheck')?.checked||false;
+ const button=$('completeLessonBtn');
+ if(button)button.disabled=!(lessonCheckPassed&&response.length>=15&&skill&&clarity);
+ const status=$('lessonReadiness');
+ if(status){
+  if(!lessonCheckPassed)status.textContent='First, answer the knowledge check correctly.';
+  else if(response.length<15)status.textContent='Write your own revision (at least 15 characters).';
+  else if(!skill||!clarity)status.textContent='Complete both reflection checks to continue.';
+  else status.textContent='Your practice is ready. You can complete this lesson.';
+ }
+}
+function openLesson(i){
+ if(!Number.isInteger(i)||i<0||i>11)return;
+ if(!state.done.has(i)&&i>firstUnlockedLesson()){notify('Complete the earlier lesson to unlock this one.');return}
+ state.currentLesson=i;lessonCheckPassed=false;
+ const l=lesson(i),done=state.done.has(i);
+ const options=i%2===0?[['good',l[3]],['bad',l[2]]]:[['bad',l[2]],['good',l[3]]];
+ $('lessonDetail').innerHTML=`<div class="section-head"><div><div class="eyebrow" style="color:var(--orange)">Lesson ${i+1} of 12</div><h2>${escapeHTML(l[0])}</h2></div>${done?'<span class="lesson-status">✓ Completed</span>':''}</div>
+ <div class="panel">
+ <h3>What you'll learn</h3><p>${escapeHTML(l[1])}</p>
+ <div class="lesson-example bad"><div class="example-label">Less effective example</div>${escapeHTML(l[2])}</div>
+ <div class="lesson-example good"><div class="example-label">A stronger example</div>${escapeHTML(l[3])}</div>
+ <h3>1. Check your understanding</h3><p class="muted small">Which example is more effective for the skill in this lesson?</p>
+ <div class="quiz-options">${options.map(([answer,value])=>`<button class="quiz-option" data-answer="${answer}">${escapeHTML(value)}</button>`).join('')}</div>
+ <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+ <div class="apply-task">
+ <h3>2. Apply the skill yourself</h3>
+ <p class="muted small">Rewrite the less effective example in your own words. Try to use the skill you just learned. There is no automatic creative-writing grade; you will review your own work.</p>
+ <label class="small" for="lessonRevision">Your revised sentence or short passage</label>
+ <textarea id="lessonRevision" rows="3" maxlength="1200" placeholder="Write your own improved version…"></textarea>
+ <div class="reflection-checks">
+ <label><input type="checkbox" id="revisionSkillCheck"> My revision uses the skill from this lesson.</label>
+ <label><input type="checkbox" id="revisionClarityCheck"> My revision is clear and understandable.</label>
+ </div>
+ <p id="lessonReadiness" class="small muted" aria-live="polite">First, answer the knowledge check correctly.</p>
+ </div>
+ <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:14px">
+ <button class="btn primary" id="completeLessonBtn" disabled data-complete="${i}">${done?'Finish review':'Complete lesson and earn 3 stars'}</button>
+ <button class="btn outline" data-action="next-lesson" data-index="${i}" ${(!done&&i<11)?'disabled':''}>${i===11?'Return to lessons':'Next lesson →'}</button>
+ </div>
+ <p class="small muted">To complete a lesson, pass the knowledge check, write your own revision, and complete both reflection checks. Stars are awarded only once per lesson.</p>
+ </div>`;
+ $('lessonDetail').querySelector('#lessonRevision').addEventListener('input',refreshLessonCompletion);
+ $('lessonDetail').querySelector('#revisionSkillCheck').addEventListener('change',refreshLessonCompletion);
+ $('lessonDetail').querySelector('#revisionClarityCheck').addEventListener('change',refreshLessonCompletion);
+ nav('lessonView');
+}
+function completeLesson(i){
+ if(i!==state.currentLesson||!lessonCheckPassed){notify('Complete the knowledge check and reflection first.');return}
+ const revision=$('lessonRevision')?.value.trim()||'';
+ if(revision.length<15||!$('revisionSkillCheck')?.checked||!$('revisionClarityCheck')?.checked){refreshLessonCompletion();return}
+ if(state.done.has(i)){notify('Lesson review complete. Your stars were already awarded.');nav('learnView');return}
+ state.done.add(i);state.stars+=3;
+ persist('ink_done',[...state.done]);
+ try{localStorage.setItem('ink_stars',String(state.stars))}catch{notify('Progress could not be saved in this browser.')}
+ updateStats();renderLessons();notify('Lesson completed! +3 stars');
+ openLesson(i);
+}
+function renderStories(){if(!state.stories.length){$('storiesList').innerHTML='<div class="panel empty"><div class="symbol">📖</div><h3>Your next story starts here.</h3><p>Draft something in Practice and save it to your collection.</p><button class="btn primary" data-view="practiceView">Start writing</button></div>';return}$('storiesList').innerHTML='<div class="story-list">'+state.stories.map((s,i)=>`<article class="story-card"><h3>${escapeHTML(s.title||'Untitled story')}</h3><div class="small muted">${new Date(s.updatedAt||s.createdAt||Date.now()).toLocaleDateString()}</div><p>${escapeHTML(s.text.slice(0,240))}${s.text.length>240?'…':''}</p><div class="story-actions"><button class="btn soft small" data-edit-story="${i}">Open</button><button class="btn outline small" data-download-story="${i}">Download</button><button class="btn outline small" data-speak-story="${i}">Read aloud</button><button class="btn danger small" data-delete-story="${i}">Delete</button></div></article>`).join('')+'</div>'}
+function saveStory(){
+ const text=$('writeBox').value.trim();
+ if(!text){notify('Write a few words before saving.');return}
+ const title=$('storyTitle').value.trim()||text.split(/[.!?\n]/)[0].slice(0,55)||'Untitled story';
+ const existing=state.stories.findIndex(s=>s.id===draftId);
+ const now=new Date().toISOString();
+ const id=existing>=0?draftId:('story-'+Date.now()+'-'+Math.random().toString(36).slice(2,7));
+ const item={id,title,text,updatedAt:now,createdAt:existing>=0?state.stories[existing].createdAt:now};
+ if(existing>=0)state.stories[existing]=item;else state.stories.unshift(item);
+ if(!persist('ink_stories',state.stories))return;
+ draftId=id;
+ try{localStorage.removeItem('ink_draft')}catch{}
+ $('draftStatus').textContent='Saved to My Stories. Further saves update this story.';
+ updateStats();notify(existing>=0?'Story updated.':'Story saved.');nav('storiesView');
+}
+let draftId=null;
+let editorHistory=[],editorHistoryIndex=-1,restoringEditor=false;
+function updateHistoryButtons(){
+ const undo=$('undoBtn'),redo=$('redoBtn');
+ if(undo)undo.disabled=editorHistoryIndex<=0;
+ if(redo)redo.disabled=editorHistoryIndex<0||editorHistoryIndex>=editorHistory.length-1;
+}
+function snapshotEditor(){
+ if(restoringEditor)return;
+ const snap={title:$('storyTitle').value,text:$('writeBox').value};
+ const last=editorHistory[editorHistoryIndex];
+ if(last&&last.title===snap.title&&last.text===snap.text)return;
+ editorHistory=editorHistory.slice(0,editorHistoryIndex+1);
+ editorHistory.push(snap);
+ if(editorHistory.length>80)editorHistory.shift();
+ editorHistoryIndex=editorHistory.length-1;
+ updateHistoryButtons();
+}
+function restoreEditor(index){
+ if(index<0||index>=editorHistory.length)return;
+ restoringEditor=true;
+ editorHistoryIndex=index;
+ $('storyTitle').value=editorHistory[index].title;
+ $('writeBox').value=editorHistory[index].text;
+ restoringEditor=false;
+ updateCounts();updateHistoryButtons();
+}
+function updateWordGoal(){
+ const words=$('writeBox').value.trim()?$('writeBox').value.trim().split(/\s+/u).length:0;
+ const goal=Math.max(1,Number($('wordGoal')?.value)||300);
+ const pct=Math.min(100,Math.round(words/goal*100));
+ if($('goalProgress'))$('goalProgress').style.width=pct+'%';if($('goalBar'))$('goalBar').setAttribute('aria-valuenow',pct)
+ if($('goalText'))$('goalText').textContent=`${words} / ${goal} words`;
+}
+function updateCounts(){
+ const t=$('writeBox').value;
+ const words=t.trim()?t.trim().split(/\s+/u).length:0;
+ $('wordCount').textContent=words+' words';$('charCount').textContent=t.length+' characters';
+ persist('ink_draft',{title:$('storyTitle').value,text:t,id:draftId});
+ $('draftStatus').textContent='Draft autosaved on this device.';
+ updateWordGoal();updateHistoryButtons();
+}
+function newDraft(){
+ if(($('writeBox').value.trim()||$('storyTitle').value.trim())&&!confirm('Start a new draft? Save your current writing as a story first if you want to keep it.'))return;
+ $('storyTitle').value='';$('writeBox').value='';draftId=null;
+ try{localStorage.removeItem('ink_draft')}catch{}
+ editorHistory=[];editorHistoryIndex=-1;snapshotEditor();updateCounts();notify('New draft started.');
+}
+function loadDraft(){const d=safeParse('ink_draft',null);if(d){$('storyTitle').value=d.title||'';$('writeBox').value=d.text||'';draftId=d.id||null}updateCounts()}
+function downloadText(name,text){const blob=new Blob([text],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(name||'inkcraft-story').replace(/[\\/:*?"<>|]/g,'-').slice(0,80)+'.txt';document.body.append(a);a.click();a.remove();URL.revokeObjectURL(url)}
+function analyzeDraft(){const text=$('coachBox').value.trim();if(!text){notify('Paste or write a draft first.');return}const words=text.match(/[\p{L}\p{N}’'-]+/gu)||[];const sentences=text.split(/[.!?。！？؟]+/u).map(s=>s.trim()).filter(Boolean);const paragraphs=text.split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean);const freq={};for(const w of words){const k=w.toLocaleLowerCase();if(k.length>3)freq[k]=(freq[k]||0)+1}const repeated=Object.entries(freq).filter(([w,n])=>n>=4).sort((a,b)=>b[1]-a[1]).slice(0,5);const avg=sentences.length?Math.round(words.length/sentences.length):words.length;const feedback=[];if(words.length<80)feedback.push('Consider developing the moment further. Add a concrete action, detail, or reaction so the reader has time to experience it.');else feedback.push('You have a substantial draft. Read it aloud and notice where your attention rises or fades.');if(avg>24)feedback.push('Many sentences may be long. Try varying the rhythm with a shorter sentence at an important moment.');else if(avg>0&&avg<8)feedback.push('Your sentences are quite short. Mix in an occasional longer sentence to connect ideas and vary the pace.');else feedback.push('Your average sentence length offers a useful starting rhythm. Check that sentence lengths change when the scene needs a shift in pace.');if(paragraphs.length<2&&words.length>100)feedback.push('Consider paragraph breaks when the speaker, action, time, or focus changes.');else feedback.push('Check that each paragraph has one clear focus and that dialogue is easy to follow.');if(repeated.length)feedback.push('Words used often: '+repeated.map(([w,n])=>`“${w}” (${n}×)`).join(', ')+'. Keep repetition when intentional; replace only words that feel distracting.');else feedback.push('No obvious overused content words were detected by this simple repetition check.');$('coachResults').innerHTML=`<div class="coach-score"><div class="score"><strong>${words.length}</strong><span>Words</span></div><div class="score"><strong>${sentences.length}</strong><span>Sentences</span></div><div class="score"><strong>${avg}</strong><span>Words / sentence</span></div></div><h3>Revision ideas</h3><ul class="feedback-list">${feedback.map(x=>`<li>${escapeHTML(x)}</li>`).join('')}</ul><p class="small muted">These are pattern-based prompts, not a grade. Keep what helps and ignore what does not fit your creative intention.</p>`}
+function speech(text){if(!('speechSynthesis'in window)){notify('Read aloud is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=state.language==='tl'?'fil':state.language; speechSynthesis.speak(u)}
+function startTimer(){
+ if(state.timer)return;
+ if(state.seconds<=0)state.seconds=300;
+ updateTimer();
+ state.timer=setInterval(()=>{
+  state.seconds--;updateTimer();
+  if(state.seconds<=0){pauseTimer();notify('Five minutes are up. Take a breath and save your work.')}
+ },1000);
+ if($('timerStatus'))$('timerStatus').textContent='Timer running';
+}
+function pauseTimer(){
+ if(state.timer)clearInterval(state.timer);
+ state.timer=null;
+ if($('timerStatus'))$('timerStatus').textContent='Timer paused';
+}
+function resetTimer(){pauseTimer();state.seconds=300;updateTimer();if($('timerStatus'))$('timerStatus').textContent='Timer reset'}
+function updateTimer(){
+ $('timerDisplay').textContent=String(Math.floor(state.seconds/60)).padStart(2,'0')+':'+String(state.seconds%60).padStart(2,'0');
+}
+function renderAll(){updateStats();renderLessons();renderStories();$('languageSelect').value=state.language}
+document.addEventListener('click',e=>{
+ const view=e.target.closest('[data-view]');if(view){nav(view.dataset.view);return}
+ const open=e.target.closest('[data-open-lesson]');if(open){openLesson(Number(open.dataset.openLesson));return}
+ const answer=e.target.closest('[data-answer]');if(answer){document.querySelectorAll('.quiz-option').forEach(b=>b.classList.remove('correct','wrong'));const ok=answer.dataset.answer==='good';answer.classList.add(ok?'correct':'wrong');lessonCheckPassed=ok;$('quizFeedback').textContent=ok?'Correct. Now apply the skill in your own writing below.':'Not quite. Re-read the lesson examples and try again.';refreshLessonCompletion();return}
+ const complete=e.target.closest('[data-complete]');if(complete){completeLesson(Number(complete.dataset.complete));return}
+ const starter=e.target.closest('[data-starter]');if(starter){$('writeBox').value+=($('writeBox').value?'\n':'')+starter.dataset.starter;$('writeBox').focus();updateCounts();return}
+ const action=e.target.closest('[data-action]');if(action){switch(action.dataset.action){case'backup-export':exportBackup();break;case'continue':{const next=Array.from({length:12},(_,i)=>i).find(i=>!state.done.has(i));openLesson(next??0);break}case'back-learn':nav('learnView');break;case'timer':startTimer();break;case'stop-timer':pauseTimer();break;case'pause-timer':pauseTimer();break;case'reset-timer':resetTimer();break;case'save-story':saveStory();break;case'new-draft':newDraft();break;case'undo':restoreEditor(editorHistoryIndex-1);break;case'redo':restoreEditor(editorHistoryIndex+1);break;case'send-to-coach':$('coachBox').value=$('writeBox').value;$('coachCount').textContent=( $('coachBox').value.trim().match(/\\S+/g)||[]).length+' words';nav('coachView');break;case'clear-draft':newDraft();break;case'read-draft':speech($('writeBox').value);break;case'analyze':analyzeDraft();break;case'export-all':downloadText('InkCraft-all-stories',state.stories.map(s=>`# ${s.title}\\n\\n${s.text}`).join('\n\n---\n\n'));break;case'next-lesson':{const next=Number(action.dataset.index)+1;if(next<=11&&state.done.has(Number(action.dataset.index)))openLesson(next);else if(next>11)nav('learnView');else notify('Complete this lesson to unlock the next one.');break;}}return}
+ const edit=e.target.closest('[data-edit-story]');if(edit){const s=state.stories[Number(edit.dataset.editStory)];$('storyTitle').value=s.title;$('writeBox').value=s.text;draftId=s.id;updateCounts();nav('practiceView');return}
+ const del=e.target.closest('[data-delete-story]');if(del){const i=Number(del.dataset.deleteStory);if(confirm('Delete this story? This cannot be undone.')){state.stories.splice(i,1);persist('ink_stories',state.stories);updateStats();renderStories();notify('Story deleted.')}return}
+ const dl=e.target.closest('[data-download-story]');if(dl){const s=state.stories[Number(dl.dataset.downloadStory)];downloadText(s.title,s.text);return}
+ const speakBtn=e.target.closest('[data-speak-story]');if(speakBtn){speech(state.stories[Number(speakBtn.dataset.speakStory)].text);return}
+});
+$('languageSelect').addEventListener('change',e=>setLanguage(e.target.value));
+$('backupFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(f)importBackup(f);e.target.value=''});
+if('serviceWorker'in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>notify('Offline caching could not be enabled in this browser.')))}
+$('writeBox').addEventListener('input',()=>{snapshotEditor();updateCounts()});$('storyTitle').addEventListener('input',()=>{snapshotEditor();updateCounts()});$('wordGoal').addEventListener('input',updateWordGoal);$('coachBox').addEventListener('input',()=>{$('coachCount').textContent=( $('coachBox').value.trim().match(/\S+/g)||[]).length+' words'});
+$('languageSelect').innerHTML=LANGS.map(([code,label])=>`<option value="${escapeHTML(code)}">${escapeHTML(label.replace(/ - Full.*/,'').replace(/ - NEW.*/,''))}</option>`).join('');
+// Keep the original local progress and stories keys compatible with earlier InkCraft releases.
+document.documentElement.lang=state.language;document.documentElement.dir=rtl()?'rtl':'ltr';renderAll();loadDraft();snapshotEditor();updateTimer();updateWordGoal();
+</script>
+</body></html>
